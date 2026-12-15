@@ -4,7 +4,7 @@
 
 ![담당자 대시보드](docs/figures/dashboard.jpg)
 
-## 팀원용 실행 순서 (처음 받은 사람 기준, 맥·윈도우)
+## 팀원용 실행 순서 (처음 받은 사람 기준, 맥, 윈도우)
 
 받은 폴더에서 터미널을 열고 순서대로. 윈도우는 2번 한 줄만 다르다.
 
@@ -19,9 +19,9 @@
 4. **무료 LLM 준비** (처음 한 번): https://ollama.com 에서 Ollama 설치 → **다른 터미널 창**에서 `ollama run qwen3:1.7b`. 모델을 받고 프롬프트가 뜨면 그 창은 그대로 둔다(이게 LLM 서버).
 5. **설정 파일**: `cp .env.example .env` (윈도우 `copy .env.example .env`). 기본값이 Ollama라 고칠 것 없음.
 6. **서버 실행**: `uvicorn api.main:app --port 8080`. 첫 실행은 임베딩 모델(130MB)을 받느라 1분쯤. `Application startup complete`가 뜨면 끝.
-7. **브라우저**: http://localhost:8080/static/dashboard.html → 왼쪽 목록에서 민원 클릭 → 오른쪽에 지연 확률·규정 안내 → "예측 수용". API 목록은 http://localhost:8080/docs
+7. **브라우저**: http://localhost:8080/static/dashboard.html → 왼쪽 목록에서 민원 클릭 → 오른쪽에 지연 확률, 규정 안내 → "예측 수용". API 목록은 http://localhost:8080/docs
 
-모델 파일(`models/delay_model.joblib`)과 규정 문서가 저장소에 들어 있어 데이터 다운로드·학습 없이 바로 뜬다. 막히면 대개 2번(가상환경 안 켜짐)이나 4번(Ollama 창 닫힘). 학습까지 재현하려면 아래 1)~3).
+모델 파일(`models/delay_model.joblib`)과 규정 문서가 저장소에 들어 있어 데이터 다운로드, 학습 없이 바로 뜬다. 막히면 대개 2번(가상환경 안 켜짐)이나 4번(Ollama 창 닫힘). 학습까지 재현하려면 아래 1)~3).
 
 ## 실행 방법 (전체 재현)
 
@@ -35,7 +35,7 @@ cp .env.example .env                # LLM 선택(openai 유료 / local 무료)�
 python src/01_fetch.py --start 2024-01-01 --end 2026-11-30 --out data/raw/street_condition.csv
 # 2) 정제 + 가설 확인 (data/processed/clean.csv, eda.json)
 python src/02_clean.py
-# 3) 기준선 vs XGBoost 학습·평가 (models/delay_model.joblib, models/eval.json)
+# 3) 기준선 vs XGBoost 학습, 평가 (models/delay_model.joblib, models/eval.json)
 python src/03_train.py
 # 4) 그림 (docs/figures/*.svg), 다이어그램
 python src/04_plots.py && python src/06_diagram.py
@@ -46,26 +46,26 @@ uvicorn api.main:app --port 8080
 #    http://localhost:8080/docs (API 목록)   http://localhost:8080/static/dashboard.html (담당자 화면)
 ```
 
-무료 LLM 은 Ollama(`ollama run qwen3:1.7b`) 기본값으로 바로 붙고, 유료는 `.env` 에 `LLM_PROVIDER=openai` 와 `OPENAI_API_KEY`. 설정이 없으면 `/ask`·`/advise` 는 LLM 설명 없이 근거 문단만 돌려준다(서비스는 계속 동작).
+무료 LLM 은 Ollama(`ollama run qwen3:1.7b`) 기본값으로 바로 붙고, 유료는 `.env` 에 `LLM_PROVIDER=openai` 와 `OPENAI_API_KEY`. 설정이 없으면 `/ask`, `/advise` 는 LLM 설명 없이 근거 문단만 돌려준다(서비스는 계속 동작).
 
 ## 구성 요소 (추적표 ID)
 
 | 구성 요소 | 파일 | 기능 |
 |---|---|---|
-| C1 지연 예측 모델 (XGBoost 분류·회귀) | `src/03_train.py`, `models/delay_model.joblib` | F1 |
+| C1 지연 예측 모델 (XGBoost 분류, 회귀) | `src/03_train.py`, `models/delay_model.joblib` | F1 |
 | C2 FastAPI `/predict`, `/ask`, `/advise` | `api/main.py` | F1, F2 |
 | C3 규정 검색(FAISS 또는 BM25) + LLM 설명(유료/무료 전환) + 거절 규칙 | `api/rag.py`, `data/regulations/` | F2 |
 | C4 담당자 대시보드 | `api/static/dashboard.html` | F1, F2 |
-| C5 담당자 확인 기록 DB (`/confirm`, SQLite 기본·MariaDB 선택) | `api/main.py` | 안전장치 |
-| 데이터 수집·정제 | `src/01_fetch.py`, `src/02_clean.py` | – |
-| 평가 | `src/03_train.py`(M1), `src/05_eval_rag.py`(M2) | – |
+| C5 담당자 확인 기록 DB (`/confirm`, SQLite 기본, MariaDB 선택) | `api/main.py` | 안전장치 |
+| 데이터 수집, 정제 | `src/01_fetch.py`, `src/02_clean.py` | - |
+| 평가 | `src/03_train.py`(M1), `src/05_eval_rag.py`(M2) | - |
 
 ## 모델 학습 요약 (자세한 설명: `docs/model_notes.md`)
 
 - 정답: 처리 시간(종료일−접수일). 분류는 **7일 초과**(상위 10% 지점), 회귀는 `log(1+일수)`.
-- 입력 12개: 유형·자치구·기관·커뮤니티보드·채널·우편번호 앞 3자리 + 요일·시간·월·주말·위도·경도. 접수 시점에 아는 것만.
+- 입력 12개: 유형, 자치구, 기관, 커뮤니티보드, 채널, 우편번호 앞 3자리 + 요일, 시간, 월, 주말, 위도, 경도. 접수 시점에 아는 것만.
 - 분리: **시간 순** (학습 2024-01~2026-05 19.9만 건, 시험 2026-06~ 4.9만 건).
-- 모델: XGBoost 분류·회귀 (600 trees, depth 6, lr 0.05, 범주형 직접 사용). 위험 표시 임계값은 학습 데이터에서 실제 지연율의 2배가 표시되는 확률(0.18).
+- 모델: XGBoost 분류, 회귀 (600 trees, depth 6, lr 0.05, 범주형 직접 사용). 위험 표시 임계값은 학습 데이터에서 실제 지연율의 2배가 표시되는 확률(0.18).
 - 결과: 분류 AUC 0.757 (기준선 유형×자치구 지연율 0.705), 같은 25% 표시에서 재현율 0.49 vs 0.44. 회귀는 기준선과 동일(MAE 3.11) → 서비스는 지연 확률을 주 지표로.
 
 ## 코드 출처
@@ -73,11 +73,11 @@ uvicorn api.main:app --port 8080
 | 구분 | 파일 | 설명 |
 |---|---|---|
 | 수업 코드 기반 | `api/main.py`, `api/rag.py` | `ai_cls_23-2_LLM_App_main.py`(FastAPI + pydantic 요청 모델, OpenAI/로컬 LLM 전환, CORS)와 `ai_cls_24-2_RAG_App_main.py`(LangChain Document → FAISS 벡터 검색, HuggingFaceEmbeddings, NOT_FOUND 처리, SQLAlchemy DB)의 구조를 따라 본 과제 기능으로 다시 작성. 수업 코드를 그대로 복사한 부분은 없음 |
-| 수업 코드 기반 | `src/03_train.py` | `ml-code/ai_cls_9-2-1.XGBoost.ipynb`의 XGBoost 분류·회귀·변수 중요도 흐름을 311 데이터와 시간순 분리 평가로 확장 |
+| 수업 코드 기반 | `src/03_train.py` | `ml-code/ai_cls_9-2-1.XGBoost.ipynb`의 XGBoost 분류, 회귀, 변수 중요도 흐름을 311 데이터와 시간순 분리 평가로 확장 |
 | 직접 작성 | `src/01_fetch.py`, `02_clean.py`, `04_plots.py`, `05_eval_rag.py`, `06_diagram.py`, `api/static/dashboard.html`, `data/golden_qa.json` | |
 | 외부 오픈소스 | XGBoost, scikit-learn, pandas, LangChain, FAISS, sentence-transformers, FastAPI, SQLAlchemy, rank_bm25 | 라이브러리로 사용 |
 | 데이터 | NYC Open Data "311 Service Requests from 2010 to Present"(erm2-nwe9). 규정 문서: NYC311 안내 페이지 2개, NYC 감사원 청구 안내, 행정법 7-201 해설(각 파일 첫 줄에 출처 URL) | |
 
 ## 비밀 정보
 
-API 키·DB 비밀번호는 `.env` 에만 두고 제출물에서 제외한다. `.env.example` 만 포함.
+API 키, DB 비밀번호는 `.env` 에만 두고 제출물에서 제외한다. `.env.example` 만 포함.

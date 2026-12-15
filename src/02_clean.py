@@ -1,8 +1,8 @@
-"""정제 + 가설 1·2 확인. 기획서 4절 정제 절차 그대로.
+"""정제 + 가설 1, 2 확인. 기획서 4절 정제 절차 그대로.
 
-1) status == Closed 이고 closed_date 있는 건만   2) 처리 시간 음수·비정상(>365일) 제거
-3) resolution_description 으로 실제 수리 / 확인 못함 / 중복·이관 분류   4) 특정 일수에 몰린 일괄 종료 확인
-5) 시간 순서로 학습(과거)·테스트(최근) 분리.   코드 출처: 직접 작성.
+1) status == Closed 이고 closed_date 있는 건만   2) 처리 시간 음수, 비정상(>365일) 제거
+3) resolution_description 으로 실제 수리 / 확인 못함 / 중복, 이관 분류   4) 특정 일수에 몰린 일괄 종료 확인
+5) 시간 순서로 학습(과거), 테스트(최근) 분리.   코드 출처: 직접 작성.
 
 사용: python src/02_clean.py --raw data/raw/street_condition.csv --out data/processed
 """
@@ -66,7 +66,7 @@ def main():
     st["split"] = df["split"].value_counts().to_dict()
     # 가설 1: 같은 유형 안 편차
     h1 = df.groupby("descriptor")["days"].agg(n="size", median="median", p90=lambda s: s.quantile(.9), over15=lambda s: (s > 15).mean()).sort_values("n", ascending=False).head(8)
-    # 가설 2: 자치구·요일·시간·기관별 중앙값 (포트홀)
+    # 가설 2: 자치구, 요일, 시간, 기관별 중앙값 (포트홀)
     pot = df[df["descriptor"] == "Pothole"]
     h2 = {k: pot.groupby(k)["days"].median().round(1).to_dict() for k in ("borough", "weekday", "agency", "is_weekend")}
     h2["hour_bucket"] = pot.groupby(pd.cut(pot["hour"], [-1, 5, 11, 17, 23], labels=["0-5", "6-11", "12-17", "18-23"]), observed=True)["days"].median().round(1).to_dict()

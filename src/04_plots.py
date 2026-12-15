@@ -1,4 +1,4 @@
-"""EDA·평가 그림을 순수 파이썬 SVG 로 생성 (matplotlib 없이). 코드 출처: 직접 작성.
+"""EDA, 평가 그림을 순수 파이썬 SVG 로 생성 (matplotlib 없이). 코드 출처: 직접 작성.
 사용: python src/04_plots.py --data data/processed/clean.csv --eval models/eval.json --out docs/figures
 """
 import argparse

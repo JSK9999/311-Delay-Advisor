@@ -1,9 +1,9 @@
 """규정 문서 검색 + LLM 설명 (C3). 수업 코드 기반: ai_cls_24-2_RAG_App_main.py 의 LangChain + FAISS + HuggingFaceEmbeddings 구조와
 ai_cls_23-2_LLM_App_main.py 의 유료(OpenAI)/무료(로컬) LLM 전환 구조를 따르고, 본 과제에 맞게 직접 다시 작성.
 
-- 문서: data/regulations/*.md 를 문단 단위 Document 로 (숫자·사실 조회는 코드가 담당).
+- 문서: data/regulations/*.md 를 문단 단위 Document 로 (숫자, 사실 조회는 코드가 담당).
 - 검색기(RETRIEVER): "faiss"(기본, 수업과 같은 FAISS 벡터 검색) 또는 "bm25"(어휘 검색, rank_bm25 필요).
-- LLM(LLM_PROVIDER): "openai"(유료, OPENAI_API_KEY) 또는 "local"(무료, OpenAI 호환 서버: vLLM·Ollama 등 LOCAL_LLM_BASE_URL).
+- LLM(LLM_PROVIDER): "openai"(유료, OPENAI_API_KEY) 또는 "local"(무료, OpenAI 호환 서버: vLLM, Ollama 등 LOCAL_LLM_BASE_URL).
   둘 다 langchain_openai.ChatOpenAI 하나로 호출한다. 설정이 없으면 LLM 설명 없이 문단만 반환.
 - 거절 규칙: 검색 점수가 기준 미만이면 LLM 을 부르지 않고 NOT_FOUND_MESSAGE. LLM 도 문단에 답이 없으면 같은 문장으로 답하게 지시.
 """

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>311 Delay Advisor — 담당자 대시보드</title>
+<title>311 Delay Advisor. 담당자 대시보드</title>
 <style>
   :root { --bg:#f3f5f8; --card:#fff; --ink:#1c2430; --muted:#6b7684; --line:#e3e7ee; --brand:#1f4e9c; --brand-2:#e8effa;
           --high:#c62828; --medium:#ef8f00; --low:#2e7d32; --llm:#b45309; }
@@ -62,7 +62,7 @@
 <body>
 <header>
   <h1>311 Delay Advisor</h1>
-  <span class="tag">담당자용 — 접수된 민원의 지연 위험과 규정 근거를 보여 줍니다. AI는 예측과 근거만, 판단은 담당자.</span>
+  <span class="tag">담당자용. 접수된 민원의 지연 위험과 규정 근거를 보여 줍니다. AI는 예측과 근거만, 판단은 담당자.</span>
   <span class="status" id="status"><span class="dot"></span>서버 확인 중</span>
 </header>
 <div class="steps">
@@ -100,7 +100,7 @@
 const API = location.origin; let current = null, last = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KO = {"Pothole":"포트홀","Cave-in":"도로 함몰","Defective Hardware":"도로 시설물 결함","Blocked - Construction":"공사로 인한 통행 차단","Failed Street Repair":"도로 보수 불량","Rough, Pitted or Cracked Roads":"노면 거칠음·균열","Plate Condition - Noisy":"철판 소음"};
+const KO = {"Pothole":"포트홀","Cave-in":"도로 함몰","Defective Hardware":"도로 시설물 결함","Blocked - Construction":"공사로 인한 통행 차단","Failed Street Repair":"도로 보수 불량","Rough, Pitted or Cracked Roads":"노면 거칠음, 균열","Plate Condition - Noisy":"철판 소음"};
 const QUESTIONS = {
   "Pothole": ["How many days does DOT take to fill most potholes?", "What written notice is required before the city can be sued for a street defect?", "Where do I report a pothole inside a repaired patch?"],
   "Cave-in": ["Who repairs a cave-in and within how many days is the responsible agency identified?", "What should I do about an unprotected street opening?", "Where do I report a water leak inside a cave-in?"],
@@ -113,8 +113,8 @@ function setStep(n) { [1,2,3].forEach(i => { const e = $('s'+i); e.classList.tog
 async function loadInbox() {
   const rows = await (await fetch(API + '/static/samples.json')).json();
   $('inbox').innerHTML = rows.map((r, i) => `<div class="item" id="it${i}" onclick="select(${i})">
-    <span class="t">${esc(KO[r.descriptor] || r.descriptor)} <span class="muted">· ${esc(r.descriptor)}</span></span><span class="when">${fmt(r.created_date)}</span>
-    <span class="m">${esc(r.borough)} · ZIP ${esc(r.incident_zip)} · ${esc(r.open_data_channel_type)} · #${esc(r.id)}</span></div>`).join('');
+    <span class="t">${esc(KO[r.descriptor] || r.descriptor)} <span class="muted">  ${esc(r.descriptor)}</span></span><span class="when">${fmt(r.created_date)}</span>
+    <span class="m">${esc(r.borough)} / ZIP ${esc(r.incident_zip)} / ${esc(r.open_data_channel_type)} / #${esc(r.id)}</span></div>`).join('');
   window._rows = rows;
 }
 function select(i) { document.querySelectorAll('.item').forEach(e => e.classList.remove('sel')); $('it'+i).classList.add('sel'); analyze(window._rows[i]); }
@@ -144,17 +144,17 @@ async function analyze(c) {
   if (!r.ok) { const t = await r.json().catch(() => ({detail:r.statusText})); $('out').innerHTML = `<div class="answer refused"><span class="stage code">거절</span>${esc(t.detail)}</div>`; return; }
   const d = await r.json(); last = d; const p = d.prediction; const refused = d.guidance.answer.includes('근거 없음');
   $('out').innerHTML = `<div class="result">
-    <div class="head"><span class="title">${esc(KO[c.descriptor] || c.descriptor)} · ${esc(c.borough)}</span><span class="sub">접수 ${fmt(c.created_date)} · ZIP ${esc(c.incident_zip)} · #${esc(c.id)}</span></div>
-    <div><span class="stage code">D2 · F1 · C1</span><b>지연 위험</b> <span class="muted">— XGBoost가 과거 24.7만 건으로 계산</span></div>
+    <div class="head"><span class="title">${esc(KO[c.descriptor] || c.descriptor)} / ${esc(c.borough)}</span><span class="sub">접수 ${fmt(c.created_date)} / ZIP ${esc(c.incident_zip)} / #${esc(c.id)}</span></div>
+    <div><span class="stage code">D2 / F1 / C1</span><b>지연 위험</b> <span class="muted">,  XGBoost가 과거 24.7만 건으로 계산</span></div>
     <div class="risk">${gauge(p.delay_probability, p.risk_level)}
       <div><div style="margin-bottom:8px"><span class="badge ${p.risk_level}">${p.risk_level === 'high' ? '높음' : p.risk_level === 'medium' ? '보통' : '낮음'}</span> ${p.risk_flag ? '<span class="chip">위험 표시 대상 (상위 20%)</span>' : '<span class="chip">통상 처리</span>'}</div>
-        <dl class="kv"><dt>예상 처리</dt><dd>이 유형 중앙값 <b>${p.expected_days_median}일</b> · 모델 추정 ${p.expected_days_model}일</dd>
+        <dl class="kv"><dt>예상 처리</dt><dd>이 유형 중앙값 <b>${p.expected_days_median}일</b> / 모델 추정 ${p.expected_days_model}일</dd>
           <dt>지연 기준</dt><dd>${p.delay_threshold_days}일 초과</dd>
           <dt>영향 변수</dt><dd>${p.top_factors.map(f => `<span class="chip">${esc({borough:'자치구',descriptor:'유형',month:'접수 월',community_board:'커뮤니티보드',zip3:'우편번호',agency:'기관',weekday:'요일',hour:'시간'}[f] || f)}</span>`).join('')}</dd></dl></div></div>
-    <div><span class="stage llm">D3 · F2 · C3</span><b>규정 안내</b> <span class="muted">— 질문을 고르거나 입력하세요. 원문은 영어, 설명은 ${$('lang').value === 'ko' ? '한국어' : '영어'}</span>
+    <div><span class="stage llm">D3 / F2 / C3</span><b>규정 안내</b> <span class="muted">,  질문을 고르거나 입력하세요. 원문은 영어, 설명은 ${$('lang').value === 'ko' ? '한국어' : '영어'}</span>
       <div class="qs" id="qs">${qButtons(c.descriptor)}</div>
       <div id="guide"><div class="answer ${refused ? 'refused' : ''}">${esc(d.guidance.answer)}</div>${passages(d.guidance.passages)}</div></div>
-    <div class="confirm"><span class="stage human">D4 · C5</span><b>담당자 확인</b>
+    <div class="confirm"><span class="stage human">D4 / C5</span><b>담당자 확인</b>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="confirmIt('accept')">예측 수용</button><button class="btn ghost" onclick="confirmIt('override')">담당자 판단으로 변경</button></div>
       <p class="muted" style="margin:8px 0 0">확인 전에는 어떤 조치도 자동 실행되지 않습니다. 확인 결과는 DB에 기록됩니다.</p><div id="confirmed"></div></div>
   </div>`;
@@ -170,7 +170,7 @@ async function confirmIt(decision) {
   const r = await fetch(API + '/confirm', { method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ descriptor:current.descriptor, borough:current.borough, incident_zip:current.incident_zip, delay_probability:p.delay_probability, risk_level:p.risk_level, decision, staff_note:'', payload:last }) });
   const c = await r.json(); setStep(3);
-  $('confirmed').innerHTML = `<p class="ok" style="margin:8px 0 0">저장 완료 — 기록 #${c.id} (${c.decision === 'accept' ? '예측 수용' : '담당자 판단'}) ${c.created_at}</p>`;
+  $('confirmed').innerHTML = `<p class="ok" style="margin:8px 0 0">저장 완료. 기록 #${c.id} (${c.decision === 'accept' ? '예측 수용' : '담당자 판단'}) ${c.created_at}</p>`;
   loadConfirmations();
 }
 async function loadConfirmations() {
@@ -180,7 +180,7 @@ async function loadConfirmations() {
 }
 (async () => {
   try { const h = await (await fetch(API + '/health')).json();
-    $('status').innerHTML = `<span class="dot on"></span>모델 ${h.model ? '로드' : '없음'} · 규정 문단 ${h.regulation_passages}개 · LLM ${h.llm.provider ? h.llm.provider + ' (' + h.llm.model + ')' : '미연결'} · 검색 ${h.llm.retriever}`;
+    $('status').innerHTML = `<span class="dot on"></span>모델 ${h.model ? '로드' : '없음'} / 규정 문단 ${h.regulation_passages}개 / LLM ${h.llm.provider ? h.llm.provider + ' (' + h.llm.model + ')' : '미연결'} / 검색 ${h.llm.retriever}`;
   } catch (e) { $('status').innerHTML = '<span class="dot"></span>서버 연결 안 됨'; }
   loadInbox(); loadConfirmations();
 })();

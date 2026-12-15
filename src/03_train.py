@@ -1,8 +1,8 @@
-"""기준선 vs XGBoost 학습·평가. 예측 대상 = 처리 시간(일), 지연 = 7일 초과(전체 상위 10% 지점).
+"""기준선 vs XGBoost 학습, 평가. 예측 대상 = 처리 시간(일), 지연 = 7일 초과(전체 상위 10% 지점).
 
 기준선 B1: 유형(descriptor)별 중앙값.  B2: 유형×자치구 중앙값.  모델: XGBoost 회귀(log1p 시간) + XGBoost 분류(7일 초과).
-평가(테스트 = 접수일 2026-06-01 이후): MAE·중앙값 절대오차(일), 7일 초과 Recall/Precision(기준선은 '예측값 > 7일'로 판정).
-숫자 계산·예측은 전부 코드. 코드 출처: 직접 작성 (XGBoost·scikit-learn 오픈소스 사용).
+평가(테스트 = 접수일 2026-06-01 이후): MAE, 중앙값 절대오차(일), 7일 초과 Recall/Precision(기준선은 '예측값 > 7일'로 판정).
+숫자 계산, 예측은 전부 코드. 코드 출처: 직접 작성 (XGBoost, scikit-learn 오픈소스 사용).
 
 사용: python src/03_train.py --data data/processed/clean.csv --out models
 """

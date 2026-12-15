@@ -2,7 +2,7 @@
 ai_cls_24-2_RAG_App_main.py(RAG 엔드포인트, NOT_FOUND 처리, SQLAlchemy DB) 구조를 따르고 본 과제에 맞게 직접 작성.
 
 엔드포인트 (추적표 ID)
-- POST /predict   [F1] 접수 정보 → 예상 처리 일수, 지연(7일 초과) 확률·등급, 영향 변수. 숫자는 전부 코드(XGBoost)가 계산. 학습에 없는 유형은 422 거절.
+- POST /predict   [F1] 접수 정보 → 예상 처리 일수, 지연(7일 초과) 확률, 등급, 영향 변수. 숫자는 전부 코드(XGBoost)가 계산. 학습에 없는 유형은 422 거절.
 - POST /ask       [F2] 담당자 질문 → 규정 문단 검색(FAISS/BM25) + LLM 설명. 근거 없으면 "근거 없음".
 - POST /advise    [F1+F2] 신규 민원 → 예측 + 규정 안내 결합. confirmed=false 로 반환.
 - POST /confirm   [C5] 담당자 확인 기록 저장 (SQLite 기본, DB_URL 로 MariaDB 가능). 확인 전에는 어떤 조치도 자동 실행되지 않음.
@@ -41,7 +41,7 @@ app.mount("/static", StaticFiles(directory=os.path.join(os.path.dirname(os.path.
 M = joblib.load(MODEL_PATH) if os.path.exists(MODEL_PATH) else None
 REGS = Regulations()
 
-# ---------- C5 담당자 확인 기록 (코드·DB 단계) ----------
+# ---------- C5 담당자 확인 기록 (코드, DB 단계) ----------
 Base = declarative_base()
 
 
