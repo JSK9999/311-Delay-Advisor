@@ -2,7 +2,23 @@
 
 뉴욕시 311 도로 민원(Street Condition) 이력으로 새 민원의 **처리 지연(7일 초과) 위험**을 접수 시점에 예측하고, 관련 **규정을 근거와 함께** 제시해 담당자의 선제 대응을 돕는다. AI 는 예측과 근거 제시만 하고 판단은 담당자가 한다.
 
-## 실행 방법
+![담당자 대시보드](docs/figures/dashboard.jpg)
+
+## 팀원용 5분 실행 (무료 LLM, 맥·윈도우 공통)
+
+```bash
+git clone https://github.com/JSK9999/311-Delay-Advisor.git && cd 311-Delay-Advisor
+python3.11 -m venv orag && source orag/bin/activate      # 윈도우: orag\Scripts\Activate
+pip install -r requirements.txt                            # 수업 requirements-orag.txt 가 이미 있으면 그걸로도 됨
+cp .env.example .env                                       # 기본값 = 무료 로컬 LLM(Ollama)
+ollama run qwen3:1.7b                                      # https://ollama.com 설치 후 한 번. 다른 터미널에서 실행해 두기
+uvicorn api.main:app --port 8080
+# 브라우저: http://localhost:8080/static/dashboard.html   API 문서: http://localhost:8080/docs
+```
+
+모델 파일(`models/delay_model.joblib`)과 규정 문서가 저장소에 들어 있어 데이터 다운로드·학습 없이 바로 뜬다. 학습까지 재현하려면 아래 1)~3).
+
+## 실행 방법 (전체 재현)
 
 수업 가상환경 `orag`(`pip install -r requirements-orag.txt`)에서 그대로 실행된다. 추가 패키지는 `rank_bm25`(BM25 검색기를 쓸 때만) 하나다.
 
