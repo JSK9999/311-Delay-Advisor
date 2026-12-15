@@ -4,19 +4,24 @@
 
 ![담당자 대시보드](docs/figures/dashboard.jpg)
 
-## 팀원용 5분 실행 (무료 LLM, 맥·윈도우 공통)
+## 팀원용 실행 순서 (처음 받은 사람 기준, 맥·윈도우)
 
-```bash
-git clone https://github.com/JSK9999/311-Delay-Advisor.git && cd 311-Delay-Advisor
-python3.11 -m venv orag && source orag/bin/activate      # 윈도우: orag\Scripts\Activate
-pip install -r requirements.txt                            # 수업 requirements-orag.txt 가 이미 있으면 그걸로도 됨
-cp .env.example .env                                       # 기본값 = 무료 로컬 LLM(Ollama)
-ollama run qwen3:1.7b                                      # https://ollama.com 설치 후 한 번. 다른 터미널에서 실행해 두기
-uvicorn api.main:app --port 8080
-# 브라우저: http://localhost:8080/static/dashboard.html   API 문서: http://localhost:8080/docs
-```
+받은 폴더에서 터미널을 열고 순서대로. 윈도우는 2번 한 줄만 다르다.
 
-모델 파일(`models/delay_model.joblib`)과 규정 문서가 저장소에 들어 있어 데이터 다운로드·학습 없이 바로 뜬다. 학습까지 재현하려면 아래 1)~3).
+1. **파이썬 3.11 확인**: `python3.11 --version`. 없으면 수업 환경 가이드 2장대로 설치(맥 `brew install python@3.11`).
+2. **가상환경** (폴더 안에서):
+   ```bash
+   python3.11 -m venv orag
+   source orag/bin/activate        # 윈도우: orag\Scripts\Activate
+   ```
+   프롬프트 앞에 `(orag)`가 붙으면 된 것. 수업 때 만든 orag가 있으면 그걸 켜도 된다.
+3. **패키지 설치** (처음 한 번, 5~10분): `pip install -r requirements.txt`
+4. **무료 LLM 준비** (처음 한 번): https://ollama.com 에서 Ollama 설치 → **다른 터미널 창**에서 `ollama run qwen3:1.7b`. 모델을 받고 프롬프트가 뜨면 그 창은 그대로 둔다(이게 LLM 서버).
+5. **설정 파일**: `cp .env.example .env` (윈도우 `copy .env.example .env`). 기본값이 Ollama라 고칠 것 없음.
+6. **서버 실행**: `uvicorn api.main:app --port 8080`. 첫 실행은 임베딩 모델(130MB)을 받느라 1분쯤. `Application startup complete`가 뜨면 끝.
+7. **브라우저**: http://localhost:8080/static/dashboard.html → 왼쪽 목록에서 민원 클릭 → 오른쪽에 지연 확률·규정 안내 → "예측 수용". API 목록은 http://localhost:8080/docs
+
+모델 파일(`models/delay_model.joblib`)과 규정 문서가 저장소에 들어 있어 데이터 다운로드·학습 없이 바로 뜬다. 막히면 대개 2번(가상환경 안 켜짐)이나 4번(Ollama 창 닫힘). 학습까지 재현하려면 아래 1)~3).
 
 ## 실행 방법 (전체 재현)
 
