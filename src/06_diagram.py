@@ -36,7 +36,7 @@ def main():
     p.append(box(660, 40, 300, 100, "C1 지연 예측 (코드, 모델)", ["XGBoost 분류: 7일 초과 확률 → 위험 등급", "XGBoost 회귀, 유형 중앙값: 예상 일수", "거절: 학습에 없는 유형 422"], CODE, "F1"))
     p.append(box(660, 160, 300, 90, "C3 규정 검색 (코드)", ["FAISS 벡터 검색(bge-small) 또는 BM25", "상위 3 문단 + 점수, 기준 미달이면 '근거 없음'"], CODE, "F2"))
     p.append(box(660, 270, 300, 90, "C3 LLM 설명 (LLM 단계, 유료/무료 전환)", ["OpenAI gpt-4o-mini 또는 로컬(Ollama, vLLM)", "검색된 문단만 읽고 3문장, 문단 id 인용", "근거 없으면 거절, 장애 시 문단만 반환"], LLM, "F2"))
-    p.append(box(20, 290, 290, 100, "데이터, 모델 (오프라인)", ["NYC 311 CSV 26만 건 → 정제 24.7만", "학습 2024-01~2026-05 / 테스트 2026-06~", "delay_model.joblib, eval.json"], DATA))
+    p.append(box(20, 290, 290, 100, "데이터, 모델 (오프라인)", ["NYC 311 CSV 26만 건 → 정제 24.7만", "학습 2024-01부터 2026-05까지 / 테스트 2026-06-", "delay_model.joblib, eval.json"], DATA))
     p.append(box(350, 290, 270, 100, "규정 문서 저장소", ["data/regulations/*.md (4개, 54문단)", "NYC311 안내, 감사원 청구, 행정법 7-201", "골든 Q&A 22문항"], DATA))
     p.append(box(210, 170, 170, 90, "C5 확인 기록 DB", ["POST /confirm → SQLite/MariaDB", "accept / override + 메모", "확인 전 자동 조치 없음"], CODE, "D4"))
     p += [arrow(170, 105, 210, 105), arrow(380, 105, 420, 105, "JSON"), arrow(620, 90, 660, 90, "특징"), arrow(620, 115, 660, 200, "질문"),

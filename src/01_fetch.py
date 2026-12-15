@@ -1,7 +1,7 @@
 """NYC 311 Service Requests (NYC Open Data, Socrata API) 에서 Street Condition 민원을 받아 CSV 로 저장.
 
 - 출처: https://data.cityofnewyork.us/resource/erm2-nwe9  (토큰 없이 사용, 페이지당 50,000건)
-- 기간: --start ~ --end (created_date 기준). 상태는 받을 때 거르지 않고 정제 단계(02)에서 거른다.
+- 기간: --start - --end (created_date 기준). 상태는 받을 때 거르지 않고 정제 단계(02)에서 거른다.
 - 코드 출처: 직접 작성.
 
 사용: python src/01_fetch.py --start 2024-01-01 --end 2026-11-30 --out data/raw/street_condition.csv
