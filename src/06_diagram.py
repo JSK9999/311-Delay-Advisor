@@ -7,7 +7,7 @@
 import argparse
 import html
 
-W, H = 1000, 560
+W, H = 1000, 610
 LANE = {"human": "#e9f4e6", "code": "#e6eef9", "llm": "#fbead6", "data": "#eeeeee"}
 EDGE = {"human": "#4e8a4a", "code": "#2b5aa6", "llm": "#b5651d", "data": "#777"}
 ROWS = {"human": (46, 96), "code": (150, 300), "llm": (330, 420), "data": (450, 540)}
@@ -77,6 +77,12 @@ def main():
     p.append(elbow([(390, 280), (390, 304), (885, 304), (885, 280)], "담당자 확인 저장", lx=450, ly=297))
     p.append(elbow([(640, 462), (640, 436), (765, 436), (765, 188), (740, 188)], "모델 로드", lx=700, ly=429, dashed=True))
     p.append(elbow([(390, 462), (390, 446), (775, 446), (775, 262), (740, 262)], "문단 색인", lx=470, ly=439, dashed=True))
+    # 범례: ID 뜻 (추적표와 같은 번호)
+    p.append(f'<rect x="20" y="556" width="{W - 40}" height="44" rx="8" fill="#fff" stroke="#d6dae0"/>')
+    p.append('<rect x="34" y="566" width="26" height="15" rx="3" fill="#1f2937"/><text x="47" y="577" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">F1</text>')
+    p.append('<text x="68" y="578" font-size="12" fill="#333">= AI 기능 번호.  F1 지연 위험 예측 (오래 걸릴 민원을 접수 때 구분),  F2 규정 근거 안내 (처리 기준과 책임 기관을 출처와 함께)</text>')
+    p.append('<rect x="34" y="584" width="26" height="15" rx="3" fill="#2b5aa6"/><text x="47" y="595" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">C1</text>')
+    p.append('<text x="68" y="596" font-size="12" fill="#333">= 구성 요소 번호 (C1 예측 모델, C2 API, C3 규정 검색과 설명, C4 화면, C5 확인 기록). 문서의 추적표(Pain Point → 기능 → 구성 요소 → 지표 → 데모)와 같은 번호</text>')
     p.append("</svg>")
     open(a.out, "w").write("".join(p)); print("saved", a.out)
 
