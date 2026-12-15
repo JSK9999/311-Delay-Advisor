@@ -1,0 +1,124 @@
+"""규정 문서 검색 + LLM 설명 (C3). 수업 코드 기반: ai_cls_24-2_RAG_App_main.py 의 LangChain + FAISS + HuggingFaceEmbeddings 구조와
+ai_cls_23-2_LLM_App_main.py 의 유료(OpenAI)/무료(로컬) LLM 전환 구조를 따르고, 본 과제에 맞게 직접 다시 작성.
+
+- 문서: data/regulations/*.md 를 문단 단위 Document 로 (숫자·사실 조회는 코드가 담당).
+- 검색기(RETRIEVER): "faiss"(기본, 수업과 같은 FAISS 벡터 검색) 또는 "bm25"(어휘 검색, rank_bm25 필요).
+- LLM(LLM_PROVIDER): "openai"(유료, OPENAI_API_KEY) 또는 "local"(무료, OpenAI 호환 서버: vLLM·Ollama 등 LOCAL_LLM_BASE_URL).
+  둘 다 langchain_openai.ChatOpenAI 하나로 호출한다. 설정이 없으면 LLM 설명 없이 문단만 반환.
+- 거절 규칙: 검색 점수가 기준 미만이면 LLM 을 부르지 않고 NOT_FOUND_MESSAGE. LLM 도 문단에 답이 없으면 같은 문장으로 답하게 지시.
+"""
+import os
+import re
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REG_DIR = os.path.join(ROOT, "data", "regulations")
+NOT_FOUND_MESSAGE = "근거 없음"
+REFUSAL = NOT_FOUND_MESSAGE
+
+RETRIEVER = os.getenv("RETRIEVER", "faiss")
+EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5")   # 규정 문서가 영어라 소형 영어 임베딩. 수업 예제는 BAAI/bge-m3
+FAISS_MAX_DISTANCE = float(os.getenv("FAISS_MAX_DISTANCE", "0.9"))  # 정규화 임베딩 L2 거리. 이보다 멀면 근거 없음
+BM25_MIN_SCORE = float(os.getenv("BM25_MIN_SCORE", "1.0"))
+
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "")          # openai | local | ""(미사용)
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+LOCAL_LLM_BASE_URL = os.getenv("LOCAL_LLM_BASE_URL", "http://localhost:11434/v1")  # Ollama 기본값
+LOCAL_LLM_MODEL = os.getenv("LOCAL_LLM_MODEL", "qwen3:1.7b")
+
+SYSTEM_BASE = ("You assist NYC 311 service-request staff. Answer ONLY from the provided passages and cite passage ids in brackets. "
+               f"If the passages do not contain the answer, reply exactly: {NOT_FOUND_MESSAGE}. ")
+SYSTEM_MESSAGE = {"en": SYSTEM_BASE + "Answer in English, at most 3 sentences.",
+                  "ko": SYSTEM_BASE + "Answer in Korean (한국어), at most 3 sentences. Keep agency names, numbers and deadlines exactly as in the passages."}
+
+
+def tok(s):
+    return re.findall(r"[a-z0-9]+|[가-힣]+", s.lower())
+
+
+def load_documents(reg_dir=REG_DIR):
+    from langchain_core.documents import Document
+    docs = []
+    for fn in sorted(os.listdir(reg_dir)) if os.path.isdir(reg_dir) else []:
+        if not fn.endswith((".md", ".txt")) or fn.startswith("._"):
+            continue
+        text = open(os.path.join(reg_dir, fn), encoding="utf-8").read()
+        paras = [p.strip() for p in re.split(r"\n\s*\n", text) if len(p.strip()) > 40 and not p.startswith("# 출처")]
+        docs += [Document(page_content=p, metadata={"id": f"{fn}#{i}", "source": fn}) for i, p in enumerate(paras)]
+    return docs
+
+
+class Regulations:
+    """규정 문단 검색기. search(q, k) -> [{id, source, text, score}] (score 는 클수록 관련)."""
+
+    def __init__(self, reg_dir=REG_DIR, retriever=RETRIEVER):
+        self.docs = load_documents(reg_dir)
+        self.mode = retriever
+        if self.mode == "faiss" and self.docs:
+            from langchain_community.vectorstores import FAISS
+            from langchain_huggingface import HuggingFaceEmbeddings
+            embedder = HuggingFaceEmbeddings(model_name=EMBED_MODEL, encode_kwargs={"normalize_embeddings": True})
+            self.store = FAISS.from_documents(self.docs, embedder)
+        elif self.mode == "bm25" and self.docs:
+            from rank_bm25 import BM25Okapi
+            self.bm25 = BM25Okapi([tok(d.page_content) for d in self.docs])
+
+    def search(self, q, k=3):
+        if not self.docs:
+            return []
+        if self.mode == "faiss":
+            hits = self.store.similarity_search_with_score(q, k=k)  # (Document, L2 distance)
+            return [{**d.metadata, "text": d.page_content, "score": round(float(1 - dist / 2), 3)} for d, dist in hits if dist <= FAISS_MAX_DISTANCE]
+        import numpy as np
+        sc = self.bm25.get_scores(tok(q)); idx = np.argsort(-sc)[:k]
+        return [{**self.docs[i].metadata, "text": self.docs[i].page_content, "score": round(float(sc[i]), 2)} for i in idx if sc[i] >= BM25_MIN_SCORE]
+
+
+def make_llm():
+    """유료(OpenAI) / 무료(로컬 OpenAI 호환) 전환. 설정 없으면 None."""
+    from langchain_openai import ChatOpenAI
+    if LLM_PROVIDER == "openai" and os.getenv("OPENAI_API_KEY"):
+        return ChatOpenAI(model=OPENAI_MODEL, temperature=0, max_tokens=256)
+    if LLM_PROVIDER == "local":
+        return ChatOpenAI(model=LOCAL_LLM_MODEL, base_url=LOCAL_LLM_BASE_URL, api_key=os.getenv("LOCAL_LLM_API_KEY", "EMPTY"), temperature=0, max_tokens=256)
+    return None
+
+
+_LLM = None
+
+
+def llm():
+    global _LLM
+    if _LLM is None and LLM_PROVIDER:
+        _LLM = make_llm()
+    return _LLM
+
+
+def chat(system, user):
+    from langchain_core.messages import HumanMessage, SystemMessage
+    return llm().invoke([SystemMessage(content=system), HumanMessage(content=user)]).content.strip()
+
+
+def explain(question, passages, lang="en"):
+    """근거 문단 기반 설명 (lang: en | ko). LLM 미설정이면 None, 장애면 짧은 표시 문자열 (서비스는 계속)."""
+    if not llm():
+        return None
+    ctx = "\n\n".join(f"[{p['id']}] {p['text']}" for p in passages)
+    try:
+        return chat(SYSTEM_MESSAGE.get(lang, SYSTEM_MESSAGE["en"]), f"[Passages]\n{ctx}\n\n[Question]\n{question.strip()}")
+    except Exception as e:
+        return f"(LLM 설명 생략: {type(e).__name__})"
+
+
+def llm_only(question):
+    """기준선: 문서 없이 LLM 단독 (평가용)."""
+    return chat("You assist NYC 311 service-request staff. Answer in English in at most 3 sentences. "
+                f"If you do not know, reply exactly: {NOT_FOUND_MESSAGE}", question)
+
+
+def provider_info():
+    return {"provider": LLM_PROVIDER or None, "model": (OPENAI_MODEL if LLM_PROVIDER == "openai" else LOCAL_LLM_MODEL if LLM_PROVIDER == "local" else None),
+            "retriever": RETRIEVER, "embed_model": EMBED_MODEL if RETRIEVER == "faiss" else None}

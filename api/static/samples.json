@@ -1,0 +1,102 @@
+[
+ {
+  "id": "70480835",
+  "descriptor": "Cave-in",
+  "borough": "BRONX",
+  "incident_zip": "10466",
+  "community_board": "12 BRONX",
+  "created_date": "2026-09-20T10:33:48",
+  "open_data_channel_type": "ONLINE",
+  "agency": "DOT"
+ },
+ {
+  "id": "70180989",
+  "descriptor": "Pothole",
+  "borough": "QUEENS",
+  "incident_zip": "11377",
+  "community_board": "01 QUEENS",
+  "created_date": "2026-08-24T13:25:43",
+  "open_data_channel_type": "UNKNOWN",
+  "agency": "DOT"
+ },
+ {
+  "id": "71135646",
+  "descriptor": "Pothole",
+  "borough": "BROOKLYN",
+  "incident_zip": "11223",
+  "community_board": "11 BROOKLYN",
+  "created_date": "2026-11-14T14:28:40",
+  "open_data_channel_type": "UNKNOWN",
+  "agency": "DOT"
+ },
+ {
+  "id": "70690405",
+  "descriptor": "Defective Hardware",
+  "borough": "MANHATTAN",
+  "incident_zip": "10016",
+  "community_board": "06 MANHATTAN",
+  "created_date": "2026-10-08T22:35:29",
+  "open_data_channel_type": "ONLINE",
+  "agency": "DOT"
+ },
+ {
+  "id": "71309957",
+  "descriptor": "Blocked - Construction",
+  "borough": "STATEN ISLAND",
+  "incident_zip": "10302",
+  "community_board": "01 STATEN ISLAND",
+  "created_date": "2026-11-30T18:21:03",
+  "open_data_channel_type": "ONLINE",
+  "agency": "DOT"
+ },
+ {
+  "id": "70955359",
+  "descriptor": "Failed Street Repair",
+  "borough": "BRONX",
+  "incident_zip": "10454",
+  "community_board": "01 BRONX",
+  "created_date": "2026-10-30T07:26:52",
+  "open_data_channel_type": "ONLINE",
+  "agency": "DOT"
+ },
+ {
+  "id": "71133321",
+  "descriptor": "Rough, Pitted or Cracked Roads",
+  "borough": "QUEENS",
+  "incident_zip": "11435",
+  "community_board": "12 QUEENS",
+  "created_date": "2026-11-15T02:55:33",
+  "open_data_channel_type": "PHONE",
+  "agency": "DOT"
+ },
+ {
+  "id": "69669334",
+  "descriptor": "Cave-in",
+  "borough": "BROOKLYN",
+  "incident_zip": "11218",
+  "community_board": "Unspecified BROOKLYN",
+  "created_date": "2026-07-10T13:12:51",
+  "open_data_channel_type": "UNKNOWN",
+  "agency": "DOT"
+ },
+ {
+  "id": "70944133",
+  "descriptor": "Pothole",
+  "borough": "MANHATTAN",
+  "incident_zip": "10004",
+  "community_board": "01 MANHATTAN",
+  "created_date": "2026-10-30T10:45:59",
+  "open_data_channel_type": "UNKNOWN",
+  "agency": "DOT"
+ },
+ {
+  "id": "69355697",
+  "descriptor": "Plate Condition - Noisy",
+  "borough": "BRONX",
+  "incident_zip": "10462",
+  "community_board": "11 BRONX",
+  "created_date": "2026-06-14T01:43:35",
+  "open_data_channel_type": "ONLINE",
+  "agency": "DOT"
+ }
+]

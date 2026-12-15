@@ -1,0 +1,54 @@
+# 311 민원 처리 지연 예측 지원 서비스
+
+뉴욕시 311 도로 민원(Street Condition) 이력으로 새 민원의 **처리 지연(7일 초과) 위험**을 접수 시점에 예측하고, 관련 **규정을 근거와 함께** 제시해 담당자의 선제 대응을 돕는다. AI 는 예측과 근거 제시만 하고 판단은 담당자가 한다.
+
+## 실행 방법
+
+수업 가상환경 `orag`(`pip install -r requirements-orag.txt`)에서 그대로 실행된다. 추가 패키지는 `rank_bm25`(BM25 검색기를 쓸 때만) 하나다.
+
+```bash
+source orag/bin/activate            # 수업 가상환경. 새로 만들면: pip install -r requirements.txt
+cp .env.example .env                # LLM 선택(openai 유료 / local 무료)과 키는 .env 에만
+
+# 1) 데이터 (NYC Open Data, 토큰 불필요, 약 26만 건 / 90MB)
+python src/01_fetch.py --start 2024-01-01 --end 2026-11-30 --out data/raw/street_condition.csv
+# 2) 정제 + 가설 확인 (data/processed/clean.csv, eda.json)
+python src/02_clean.py
+# 3) 기준선 vs XGBoost 학습·평가 (models/delay_model.joblib, models/eval.json)
+python src/03_train.py
+# 4) 그림 (docs/figures/*.svg), 다이어그램
+python src/04_plots.py && python src/06_diagram.py
+# 5) 규정 안내(RAG) 평가. 검색기 둘 다 돌려 비교 (models/rag_eval_faiss.json, rag_eval_bm25.json)
+RETRIEVER=faiss python src/05_eval_rag.py && RETRIEVER=bm25 python src/05_eval_rag.py
+# 6) API + 대시보드
+uvicorn api.main:app --port 8080
+#    http://localhost:8080/docs (API 목록)   http://localhost:8080/static/dashboard.html (담당자 화면)
+```
+
+무료 LLM 은 Ollama(`ollama run qwen3:1.7b`) 기본값으로 바로 붙고, 유료는 `.env` 에 `LLM_PROVIDER=openai` 와 `OPENAI_API_KEY`. 설정이 없으면 `/ask`·`/advise` 는 LLM 설명 없이 근거 문단만 돌려준다(서비스는 계속 동작).
+
+## 구성 요소 (추적표 ID)
+
+| 구성 요소 | 파일 | 기능 |
+|---|---|---|
+| C1 지연 예측 모델 (XGBoost 분류·회귀) | `src/03_train.py`, `models/delay_model.joblib` | F1 |
+| C2 FastAPI `/predict`, `/ask`, `/advise` | `api/main.py` | F1, F2 |
+| C3 규정 검색(FAISS 또는 BM25) + LLM 설명(유료/무료 전환) + 거절 규칙 | `api/rag.py`, `data/regulations/` | F2 |
+| C4 담당자 대시보드 | `api/static/dashboard.html` | F1, F2 |
+| C5 담당자 확인 기록 DB (`/confirm`, SQLite 기본·MariaDB 선택) | `api/main.py` | 안전장치 |
+| 데이터 수집·정제 | `src/01_fetch.py`, `src/02_clean.py` | – |
+| 평가 | `src/03_train.py`(M1), `src/05_eval_rag.py`(M2) | – |
+
+## 코드 출처
+
+| 구분 | 파일 | 설명 |
+|---|---|---|
+| 수업 코드 기반 | `api/main.py`, `api/rag.py` | `ai_cls_23-2_LLM_App_main.py`(FastAPI + pydantic 요청 모델, OpenAI/로컬 LLM 전환, CORS)와 `ai_cls_24-2_RAG_App_main.py`(LangChain Document → FAISS 벡터 검색, HuggingFaceEmbeddings, NOT_FOUND 처리, SQLAlchemy DB)의 구조를 따라 본 과제 기능으로 다시 작성. 수업 코드를 그대로 복사한 부분은 없음 |
+| 수업 코드 기반 | `src/03_train.py` | `ml-code/ai_cls_9-2-1.XGBoost.ipynb`의 XGBoost 분류·회귀·변수 중요도 흐름을 311 데이터와 시간순 분리 평가로 확장 |
+| 직접 작성 | `src/01_fetch.py`, `02_clean.py`, `04_plots.py`, `05_eval_rag.py`, `06_diagram.py`, `api/static/dashboard.html`, `data/golden_qa.json` | |
+| 외부 오픈소스 | XGBoost, scikit-learn, pandas, LangChain, FAISS, sentence-transformers, FastAPI, SQLAlchemy, rank_bm25 | 라이브러리로 사용 |
+| 데이터 | NYC Open Data "311 Service Requests from 2010 to Present"(erm2-nwe9). 규정 문서: NYC311 안내 페이지 2개, NYC 감사원 청구 안내, 행정법 7-201 해설(각 파일 첫 줄에 출처 URL) | |
+
+## 비밀 정보
+
+API 키·DB 비밀번호는 `.env` 에만 두고 제출물에서 제외한다. `.env.example` 만 포함.

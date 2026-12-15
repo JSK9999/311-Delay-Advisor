@@ -1,0 +1,23 @@
+# 수업 가상환경 orag(requirements-orag.txt)에 모두 포함된 패키지. 새 환경에서 최소 설치용.
+pandas
+numpy
+scikit-learn
+xgboost
+joblib
+requests
+python-dotenv
+fastapi
+uvicorn[standard]
+pydantic
+sqlalchemy
+langchain
+langchain-core
+langchain-community
+langchain-huggingface
+langchain-openai
+faiss-cpu
+sentence-transformers
+openai
+# 선택: BM25 검색기(RETRIEVER=bm25), MariaDB(DB_URL=mysql+pymysql://...)
+rank_bm25
+pymysql
