@@ -1,0 +1,300 @@
+{"batch": "road", "text": "Huge pothole on Atlantic Ave right at Flatbush in Brooklyn, almost blew my tire.", "category": "Pothole", "topic": "pothole"}
+{"batch": "road", "text": "pothole on 3rd ave and e 149th st bronx, been there for weeks", "category": null, "topic": "pothole"}
+{"batch": "road", "text": "How long does the city usually take to fix a pothole after you report it?", "category": null, "topic": "question_pothole_timeline"}
+{"batch": "road", "text": "There's a deep hole in the middle of Queens Blvd near 63rd Dr, cars are swerving into the next lane to avoid it.", "category": "Pothole", "topic": "pothole"}
+{"batch": "road", "text": "Road is literally caving in on Victory Blvd near Forest Ave, Staten Island. The asphalt has sunk about a foot and you can see a void underneath.", "category": "Cave-in", "topic": "cave_in"}
+{"batch": "road", "text": "sinkhole forming outside my building on W 181st St, manhattan. getting bigger every day", "category": null, "topic": "cave_in"}
+{"batch": "road", "text": "Who is responsible for fixing a cave-in in the street, DOT or DEP?", "category": null, "topic": "question_cave_in"}
+{"batch": "road", "text": "Ocean Pkwy service road between Ave J and Ave K is so cracked and bumpy it feels like driving on a washboard.", "category": null, "topic": "rough_road"}
+{"batch": "road", "text": "Con Ed dug up the street on Steinway St by 30th Ave two months ago and the patch is already sinking and broken.", "category": "Failed Street Repair", "topic": "failed_repair"}
+{"batch": "road", "text": "Manhole cover on Grand Concourse at E 167th St rattles every time a bus goes over it. Loud all night.", "category": "Defective Hardware", "topic": "hardware_manhole"}
+{"batch": "road", "text": "The lane lines on Hylan Blvd are completely faded, at night in the rain you can't tell where your lane is.", "category": "Line/Marking - Faded", "topic": "faded_markings"}
+{"batch": "road", "text": "They repaved Bedford Ave last month and never put the lines back. No crosswalks, no center line, nothing.", "category": "Line/Marking - After Repaving", "topic": "markings_after_repaving"}
+{"batch": "road", "text": "Guard rail on the Shore Pkwy service road near Bay 8th St is bent and partly hanging into the shoulder after a crash.", "category": "Guard Rail - Street", "topic": "guard_rail"}
+{"batch": "road", "text": "steel plate on Lexington Ave at E 86th st goes BANG every time a car hits it. Its 2am and i cant sleep", "category": null, "topic": "plate_noisy"}
+{"batch": "road", "text": "Metal road plate on Northern Blvd near 82nd St has shifted and there's now an open gap next to it about 6 inches wide.", "category": "Plate Condition - Shifted", "topic": "plate_shifted"}
+{"batch": "road", "text": "Construction crew has a whole lane blocked on Flushing Ave with cones and no one working there for 3 days.", "category": "Blocked - Construction", "topic": "construction_blocking"}
+{"batch": "road", "text": "Unsafe construction site on Fulton St near Nostrand Ave, open trench with no barriers and kids walk by after school.", "category": "Unsafe Worksite", "topic": "unsafe_worksite"}
+{"batch": "road", "text": "Construction dumpster left in the street on E 3rd St in the East Village for weeks, no permit sign, no reflectors.", "category": "Dumpster - Construction Waste", "topic": "construction_dumpster"}
+{"batch": "road", "text": "How do I file a claim for my car? I hit a pothole on the BQE exit and bent my rim.", "category": null, "topic": "question_damage_claim"}
+{"batch": "road", "text": "big pothole in front of my house", "category": "Pothole", "topic": "pothole"}
+{"batch": "road", "text": "Thanks NYC for the free off-road experience on Linden Blvd. Potholes every ten feet, really appreciate it.", "category": null, "topic": "pothole_sarcastic"}
+{"batch": "road", "text": "Is there a deadline to file a notice of claim if a pothole damaged my car?", "category": null, "topic": "question_notice_of_claim"}
+{"batch": "road", "text": "Street is falling apart on Tremont Ave", "category": null, "topic": "rough_road"}
+{"batch": "road", "text": "The road plate on Jamaica Ave near 168th St is uncovered on one side, it's basically an open hole.", "category": "Plate Condition - Open", "topic": "plate_open"}
+{"batch": "road", "text": "The steel plate on Amsterdam Ave at W 96th is super slippery when wet, my bike slid out on it this morning.", "category": "Plate Condition - Anti-Skid", "topic": "plate_anti_skid"}
+{"batch": "road", "text": "Storm grate on Richmond Ave at Travis Ave is broken and one bar is missing, a bike tire could go right in.", "category": "Defective Hardware", "topic": "hardware_grate"}
+{"batch": "road", "text": "Crash cushion in front of the barrier at the ramp on Hutchinson River Pkwy service road is smashed and hasn't been replaced.", "category": "Crash Cushion Defect", "topic": "crash_cushion"}
+{"batch": "road", "text": "I reported a pothole on Coney Island Ave three weeks ago and it says closed but it's still there. What happened?", "category": null, "topic": "question_closed_complaint"}
+{"batch": "road", "text": "Massive pothole on Hillside Ave and 188th St, Queens. Two cars pulled over with flat tires right now.", "category": null, "topic": "pothole"}
+{"batch": "road", "text": "road cracked all over on Rockaway Blvd, feels like an earthquake hit", "category": "Pothole", "topic": "rough_road"}
+{"batch": "road", "text": "Gas company patch on 86th St in Bay Ridge is a mess, it's higher than the road and cars bottom out on it.", "category": null, "topic": "failed_repair"}
+{"batch": "road", "text": "Who do I call about a noisy plate in the road? It's been clanging for a week.", "category": null, "topic": "question_plate"}
+{"batch": "road", "text": "Sinkhole near the bus stop on Eastchester Rd and Pelham Pkwy, Bronx. It opened up after the rain and there's a cone sitting in it.", "category": "Cave-in", "topic": "cave_in"}
+{"batch": "road", "text": "Contractor blocking the whole bike lane on 2nd Ave with equipment, forcing cyclists into traffic.", "category": "Blocked - Construction", "topic": "construction_blocking"}
+{"batch": "road", "text": "Scaffolding site on Broadway near Canal St has loose materials hanging over the sidewalk and no netting. Something's going to fall on someone.", "category": "Unsafe Worksite", "topic": "unsafe_worksite"}
+{"batch": "road", "text": "Dumpster overflowing with construction debris on Bushwick Ave, sticking out into the travel lane.", "category": "Blocked - Construction", "topic": "construction_dumpster"}
+{"batch": "road", "text": "The crosswalk at Myrtle Ave and Wyckoff Ave is so faded drivers don't even stop.", "category": "Line/Marking - Faded", "topic": "faded_markings"}
+{"batch": "road", "text": "why does it take months to repaint lines after you guys repave a road??", "category": null, "topic": "question_markings"}
+{"batch": "road", "text": "Pothole at the corner of Forest Ave and Clove Rd, SI. Deep enough to lose a wheel.", "category": null, "topic": "pothole"}
+{"batch": "road", "text": "manhole cover is sticking up like 2 inches above the road on Utica Ave by Church Ave", "category": "Pothole", "topic": "hardware_manhole"}
+{"batch": "road", "text": "The whole stretch of Bruckner Blvd near Hunts Point Ave is cracked, rutted and pitted. It needs full resurfacing, not patches.", "category": "Rough, Pitted or Cracked Roads", "topic": "rough_road"}
+{"batch": "road", "text": "I'm worried about the hole on Kings Hwy near E 16th St. My elderly mother walks that way and it's right at the crosswalk.", "category": null, "topic": "pothole"}
+{"batch": "road", "text": "What is the difference between a pothole and a cave-in when I report it?", "category": null, "topic": "question_categories"}
+{"batch": "road", "text": "Road plate on Woodhaven Blvd near Metropolitan Ave moved over and now the edge is exposed. Cars are hitting it hard.", "category": "Plate Condition - Shifted", "topic": "plate_shifted"}
+{"batch": "road", "text": "plates on queens blvd keep banging, please weld them or something", "category": null, "topic": "plate_noisy"}
+{"batch": "road", "text": "Guardrail is missing a section on Arthur Kill Rd by the curve, there's a drop off right there.", "category": "Guard Rail - Street", "topic": "guard_rail"}
+{"batch": "road", "text": "Water main repair on W 72nd St was 'finished' but they left a trench with loose gravel instead of asphalt.", "category": "Failed Street Repair", "topic": "failed_repair"}
+{"batch": "road", "text": "Construction workers on Ditmars Blvd have no flaggers and are backing trucks into traffic blind.", "category": "Blocked - Construction", "topic": "unsafe_worksite"}
+{"batch": "road", "text": "Can I get reimbursed for a tire that blew out from a pothole on the Grand Central service road?", "category": null, "topic": "question_damage_claim"}
+{"batch": "road", "text": "Pothole on Nostrand Ave between Ave U and Ave V. It's been reported before.", "category": null, "topic": "pothole"}
+{"batch": "road", "text": "Sidewalk is fine but the street in front of 1400 block of Webster Ave has sunk in, looks like a crater", "category": null, "topic": "cave_in"}
+{"batch": "road", "text": "Faded lane markings on the Cross Bay Blvd approach, especially the turn arrows.", "category": null, "topic": "faded_markings"}
+{"batch": "road", "text": "No lines at all on Seaview Ave since the repave. People are driving down the middle.", "category": "Line/Marking - Faded", "topic": "markings_after_repaving"}
+{"batch": "road", "text": "Is DOT responsible for steel plates or is it the utility company that put them there?", "category": null, "topic": "question_plate"}
+{"batch": "road", "text": "Dumpster for a renovation on Prospect Pl has no lights, I almost hit it last night.", "category": "Dumpster - Construction Waste", "topic": "construction_dumpster"}
+{"batch": "road", "text": "Someone spray painted graffiti all over the guard rail on Bay Pkwy, looks terrible.", "category": "Defacement", "topic": "defacement"}
+{"batch": "road", "text": "potholes everywhere on 149th st", "category": null, "topic": "pothole"}
+{"batch": "road", "text": "There's an open steel plate on Atlantic Ave at Pennsylvania Ave, the corner lifted and you can see the hole beneath it.", "category": "Plate Condition - Open", "topic": "plate_open"}
+{"batch": "road", "text": "I'm a delivery driver and Delancey St near the bridge is so rough I'm worried about my van's suspension. Cracks everywhere.", "category": "Rough, Pitted or Cracked Roads", "topic": "rough_road"}
+{"batch": "road", "text": "The pothole on Cropsey Ave got 'fixed' and it reopened in a week. Great job.", "category": "Failed Street Repair", "topic": "failed_repair_sarcastic"}
+{"batch": "road", "text": "How long do I have to file a notice of claim with the Comptroller after my car was damaged?", "category": null, "topic": "question_notice_of_claim"}
+{"batch": "road", "text": "Large pothole in the right lane of Flatbush Ave Extension approaching the Manhattan Bridge.", "category": null, "topic": "pothole"}
+{"batch": "road", "text": "The street near Parsons Blvd and 45th Ave collapsed a little bit, a car's front wheel went in.", "category": "Pothole", "topic": "cave_in"}
+{"batch": "road", "text": "Missing manhole cover on E 138th St near Willis Ave. Just an open hole with a garbage can in it!!", "category": "Defective Hardware", "topic": "hardware_manhole"}
+{"batch": "road", "text": "Construction site on Court St has no fence around the excavation and debris is falling into the road.", "category": null, "topic": "unsafe_worksite"}
+{"batch": "road", "text": "Contractor has had two lanes closed on Hylan Blvd for a month and nobody's ever working.", "category": "Blocked - Construction", "topic": "construction_blocking"}
+{"batch": "road", "text": "dumpster blocking parking and half the lane on 31st st astoria", "category": "Blocked - Construction", "topic": "construction_dumpster"}
+{"batch": "road", "text": "Can I report a pothole online or do I have to call 311?", "category": null, "topic": "question_how_to_report"}
+{"batch": "road", "text": "Steel plate on Church Ave at McDonald Ave is shiny and smooth, no grip at all. Motorcycles are sliding.", "category": "Plate Condition - Anti-Skid", "topic": "plate_anti_skid"}
+{"batch": "road", "text": "Bad pothole on Webster Ave near Fordham Rd, northbound. Please fix before someone gets hurt.", "category": null, "topic": "pothole"}
+{"batch": "road", "text": "the road on castleton ave is just one long crack at this point", "category": null, "topic": "rough_road"}
+{"batch": "road", "text": "Trench cut on Union Tpke near 188th St was patched badly and there's now a 3 inch drop along the whole length.", "category": "Failed Street Repair", "topic": "failed_repair"}
+{"batch": "road", "text": "Sewer grate at Ralph Ave and Eastern Pkwy has sunk below the road and is a huge bump.", "category": "Defective Hardware", "topic": "hardware_grate"}
+{"batch": "road", "text": "Who handles damaged guard rails on city streets vs highways?", "category": null, "topic": "question_guard_rail"}
+{"batch": "road", "text": "Pothole on W 125th St and Frederick Douglass Blvd is filled with water so you can't see how deep it is.", "category": "Pothole", "topic": "pothole"}
+{"batch": "road", "text": "Lane lines gone on Kissena Blvd, it's chaos at rush hour", "category": "Line/Marking - After Repaving", "topic": "faded_markings"}
+{"batch": "road", "text": "The steel plates on Broadway near Houston St are loud, loose and one is sliding out of place.", "category": "Plate Condition - Shifted", "topic": "plate_shifted"}
+{"batch": "road", "text": "Ground near the curb on Avenue X sank in after the water main break. Looks hollow underneath.", "category": "Cave-in", "topic": "cave_in"}
+{"batch": "road", "text": "Unsafe worksite at Jerome Ave and Burnside Ave, workers left a hole uncovered overnight with just one cone.", "category": "Unsafe Worksite", "topic": "unsafe_worksite"}
+{"batch": "road", "text": "I have photos of the pothole that damaged my car. What documents do I need for the claim?", "category": null, "topic": "question_damage_claim"}
+{"batch": "road", "text": "Graffiti tags covering the jersey barrier along the Bruckner service road near Castle Hill.", "category": "Defacement", "topic": "defacement"}
+{"batch": "road", "text": "Faded stop line and crosswalk at Bay Ridge Pkwy and 4th Ave. Somebody's going to get hit.", "category": "Line/Marking - Faded", "topic": "faded_markings"}
+{"batch": "road", "text": "Guard rail is rusted through and coming loose on Henry Hudson Pkwy service road near W 230th St.", "category": "Defective Hardware", "topic": "guard_rail"}
+{"batch": "road", "text": "Hey, there's like a hundred potholes on Merrick Blvd. Pick one, any one.", "category": null, "topic": "pothole_sarcastic"}
+{"batch": "road", "text": "The repaving on Eighth Ave left the road without bike lane markings. Delivery trucks are parking in it now.", "category": "Line/Marking - After Repaving", "topic": "markings_after_repaving"}
+{"batch": "road", "text": "If a pothole is on a highway like the BQE, does 311 handle it or someone else?", "category": null, "topic": "question_jurisdiction"}
+{"batch": "road", "text": "Steel plate on Richmond Terrace is noisy every time a truck passes, been like this since summer.", "category": "Plate Condition - Noisy", "topic": "plate_noisy"}
+{"batch": "road", "text": "Pothole on Main St in Flushing right outside the library.", "category": null, "topic": "pothole"}
+{"batch": "road", "text": "There's a cave in on Brighton Beach Ave", "category": null, "topic": "cave_in"}
+{"batch": "road", "text": "construction dumpster sitting in bike lane on Vanderbilt Ave for 2 weeks now", "category": null, "topic": "construction_dumpster"}
+{"batch": "road", "text": "Crash cushion at the end of the median on Queens Plaza is crushed and leaking, been that way since spring.", "category": null, "topic": "crash_cushion"}
+{"batch": "road", "text": "Is there any way to check the status of a pothole complaint I filed?", "category": null, "topic": "question_status"}
+{"batch": "road", "text": "Contractor left a steel plate half off the trench on Tillary St. Open edge, really dangerous for bikes.", "category": "Plate Condition - Shifted", "topic": "plate_open"}
+{"batch": "road", "text": "Road is so torn up on Gun Hill Rd my coffee ends up in my lap every morning", "category": null, "topic": "rough_road"}
+{"batch": "road", "text": "After the cable company dug up Ave of the Americas the asphalt patch is cracked and crumbling into pieces.", "category": null, "topic": "failed_repair"}
+{"batch": "road", "text": "Workers left an open excavation with no plates on 37th Ave in Jackson Heights. No lights, no barricades.", "category": null, "topic": "unsafe_worksite"}
+{"batch": "road", "text": "Pothole near school entrance on Clarendon Rd, Brooklyn. Kids cross here every morning.", "category": null, "topic": "pothole"}
+{"batch": "road", "text": "how many days until they fill a pothole if its on a main road", "category": null, "topic": "question_pothole_timeline"}
+{"batch": "road", "text": "Lines on Southern Blvd after repaving are crooked and half missing, looks like they ran out of paint.", "category": "Line/Marking - After Repaving", "topic": "markings_after_repaving"}
+{"batch": "road", "text": "Large hole opening up in the road on Amboy Rd near Richmond Ave, Staten Island. Getting deeper with every rain and I'm worried a car will fall in.", "category": "Cave-in", "topic": "cave_in"}
+{"batch": "other_agency", "text": "Traffic light at Flatbush Ave and Church Ave is completely out, cars are just guessing. Brooklyn.", "category": null, "topic": "traffic_signal"}
+{"batch": "other_agency", "text": "signal flashing red all directions at Queens Blvd & 63rd Dr since this morning", "category": "Defective Hardware", "topic": "traffic_signal"}
+{"batch": "other_agency", "text": "The pedestrian walk signal at Grand Concourse and E 161st St never turns on. Kids from the school have to run across.", "category": null, "topic": "traffic_signal"}
+{"batch": "other_agency", "text": "Traffic signal stuck on green for Hylan Blvd, side street never gets a light. Staten Island near Midland Ave.", "category": "Defective Hardware", "topic": "traffic_signal"}
+{"batch": "other_agency", "text": "light pole knocked over, signal head hanging by wires", "category": null, "topic": "traffic_signal"}
+{"batch": "other_agency", "text": "Who do I call when a traffic light is out? The one on Atlantic and Nostrand has been dark for two days.", "category": null, "topic": "traffic_signal"}
+{"batch": "other_agency", "text": "Street light out in front of 2140 Ocean Ave Brooklyn. Whole block is pitch black at night.", "category": null, "topic": "street_light"}
+{"batch": "other_agency", "text": "streetlight keeps cycling on and off all night on Bainbridge Ave, Bronx", "category": null, "topic": "street_light"}
+{"batch": "other_agency", "text": "Three lamps out in a row along Riverside Drive between W 145th and W 148th. Feels unsafe walking the dog.", "category": null, "topic": "street_light"}
+{"batch": "other_agency", "text": "Street light on during the day, off at night. Richmond Ave & Forest Ave SI.", "category": null, "topic": "street_light"}
+{"batch": "other_agency", "text": "park path light broken near the playground", "category": null, "topic": "street_light"}
+{"batch": "other_agency", "text": "We need a crosswalk at 34th Ave and 82nd St in Jackson Heights. People cross mid-block to get to the bus stop every day.", "category": "Line/Marking - Faded", "topic": "crosswalk_request"}
+{"batch": "other_agency", "text": "Requesting a speed hump on Avenue L between E 17th and E 18th St. Drivers use it as a shortcut and fly through at 50.", "category": null, "topic": "speed_hump"}
+{"batch": "other_agency", "text": "how do i request a speed bump for my block?", "category": null, "topic": "speed_hump"}
+{"batch": "other_agency", "text": "Please install a stop sign or crosswalk at Castleton Ave and Bard Ave, Staten Island. Near miss with a stroller yesterday.", "category": null, "topic": "crosswalk_request"}
+{"batch": "other_agency", "text": "no crosswalk near the senior center on Westchester Ave, seniors crossing 4 lanes", "category": null, "topic": "crosswalk_request"}
+{"batch": "other_agency", "text": "Cars speed down Beverley Rd all day. Can we get speed humps or a speed camera?", "category": null, "topic": "speed_hump"}
+{"batch": "other_agency", "text": "School zone on Lafayette Ave needs speed humps asap", "category": null, "topic": "speed_hump"}
+{"batch": "other_agency", "text": "Sidewalk is lifted about 3 inches by tree roots in front of 88-15 Elmhurst Ave. My mother tripped on it last week.", "category": null, "topic": "sidewalk"}
+{"batch": "other_agency", "text": "cracked broken sidewalk whole length of block on E 4th St manhattan, wheelchair cant get through", "category": "Rough, Pitted or Cracked Roads", "topic": "sidewalk"}
+{"batch": "other_agency", "text": "Sidewalk flag missing outside the laundromat on Fulton St & Bedford Ave. Just dirt and a hole now.", "category": null, "topic": "sidewalk"}
+{"batch": "other_agency", "text": "Who is responsible for fixing the sidewalk in front of a private house? Neighbor's is crumbling.", "category": null, "topic": "sidewalk"}
+{"batch": "other_agency", "text": "Sidewalk vault cover loose and rattles when you step on it, Broadway near W 96th.", "category": "Defective Hardware", "topic": "sidewalk"}
+{"batch": "other_agency", "text": "Catch basin clogged at the corner of Rockaway Pkwy and Glenwood Rd, huge puddle every time it rains.", "category": null, "topic": "catch_basin"}
+{"batch": "other_agency", "text": "storm drain full of leaves and garbage on Victory Blvd, water pooling into the crosswalk", "category": null, "topic": "catch_basin"}
+{"batch": "other_agency", "text": "Sewer backed up into our basement again. Smells terrible. Bayside, Queens, 210th St off Northern Blvd.", "category": null, "topic": "sewer_backup"}
+{"batch": "other_agency", "text": "Street flooding on Hillside Ave near 179th St every storm, cars stalling in two feet of water.", "category": null, "topic": "flooding"}
+{"batch": "other_agency", "text": "sewer smell coming up from the grate on Pelham Pkwy", "category": null, "topic": "sewer_backup"}
+{"batch": "other_agency", "text": "Catch basin grate is broken and sunken, someone could twist an ankle. Utica Ave & Eastern Pkwy.", "category": "Defective Hardware", "topic": "catch_basin"}
+{"batch": "other_agency", "text": "Whole intersection floods at Coney Island Ave and Ave J. Drain seems totally blocked.", "category": null, "topic": "flooding"}
+{"batch": "other_agency", "text": "Toilets gurgling and water coming up through floor drain, is this a city sewer issue or my landlord's?", "category": null, "topic": "sewer_backup"}
+{"batch": "other_agency", "text": "Fire hydrant wide open on Tremont Ave & Prospect Ave, Bronx. Been running for hours, water pressure in the building is low.", "category": null, "topic": "hydrant"}
+{"batch": "other_agency", "text": "open hydrant kids opened it again 145th st and lenox", "category": null, "topic": "hydrant"}
+{"batch": "other_agency", "text": "Hydrant leaking steadily at the base on Woodhaven Blvd, ice forming on the sidewalk.", "category": null, "topic": "hydrant"}
+{"batch": "other_agency", "text": "Hydrant cap missing on Clove Rd Staten Island", "category": "Defective Hardware", "topic": "hydrant"}
+{"batch": "other_agency", "text": "Water bubbling up out of the street at 31st St and Ditmars Blvd. Looks like a water main break, road is getting soft.", "category": "Rough, Pitted or Cracked Roads", "topic": "water_main"}
+{"batch": "other_agency", "text": "Water main leak - water flowing down the curb nonstop on Kings Hwy near E 7th St, been 3 days", "category": null, "topic": "water_main"}
+{"batch": "other_agency", "text": "no water in the whole building and theres water gushing on the corner, Amsterdam Ave & W 109th", "category": null, "topic": "water_main"}
+{"batch": "other_agency", "text": "Steady stream of clean water coming from a crack in the asphalt on Union Tpke.", "category": null, "topic": "water_main"}
+{"batch": "other_agency", "text": "Construction crew jackhammering at 2am on 6th Ave and W 23rd St. This is the third night this week.", "category": "Unsafe Worksite", "topic": "construction_noise"}
+{"batch": "other_agency", "text": "after hours construction noise, concrete trucks idling and beeping since 11pm, Long Island City near Jackson Ave", "category": "Blocked - Construction", "topic": "construction_noise"}
+{"batch": "other_agency", "text": "Is construction allowed on Sundays? Site next door on Bedford Ave starts drilling at 7am every weekend.", "category": null, "topic": "construction_noise"}
+{"batch": "other_agency", "text": "Night work on the building at E 149th St with no permit posted. Banging until 1am.", "category": null, "topic": "construction_noise"}
+{"batch": "other_agency", "text": "loud generator from construction site running all night", "category": null, "topic": "construction_noise"}
+{"batch": "other_agency", "text": "Garbage hasn't been picked up on our block in over a week. 72nd St between 3rd and Ridge Blvd, Bay Ridge.", "category": null, "topic": "missed_pickup"}
+{"batch": "other_agency", "text": "missed recycling pickup again on Eltingville Blvd", "category": null, "topic": "missed_pickup"}
+{"batch": "other_agency", "text": "Sanitation skipped our side of the street on Tuesday. Bags are ripped open and rats everywhere. Parsons Blvd, Flushing.", "category": null, "topic": "missed_pickup"}
+{"batch": "other_agency", "text": "Someone dumped a mattress, two couches and tires under the overpass on Bruckner Blvd.", "category": null, "topic": "illegal_dumping"}
+{"batch": "other_agency", "text": "illegal dumping of construction debris on vacant lot, Linden Blvd and Euclid Ave Brooklyn. trucks come at night", "category": "Blocked - Construction", "topic": "illegal_dumping"}
+{"batch": "other_agency", "text": "Bags of household trash dumped at the corner trash can daily on Myrtle Ave.", "category": null, "topic": "illegal_dumping"}
+{"batch": "other_agency", "text": "How do I schedule a bulk pickup for an old fridge?", "category": null, "topic": "garbage"}
+{"batch": "other_agency", "text": "Overflowing litter basket at the bus stop on Main St & Roosevelt Ave, garbage blowing into the street.", "category": null, "topic": "garbage"}
+{"batch": "other_agency", "text": "Sidewalk on Seaman Ave hasn't been shoveled since the storm. Total sheet of ice in front of the corner building.", "category": null, "topic": "snow_ice"}
+{"batch": "other_agency", "text": "our street never got plowed, Arden Heights Staten Island, cars stuck", "category": "Rough, Pitted or Cracked Roads", "topic": "snow_ice"}
+{"batch": "other_agency", "text": "Bus stop at Fordham Rd & Webster Ave buried under a snow bank. People are standing in the road to catch the bus.", "category": null, "topic": "snow_ice"}
+{"batch": "other_agency", "text": "Plow pushed all the snow onto the crosswalk ramp at W 86th and Columbus, wheelchair users can't cross.", "category": null, "topic": "snow_ice"}
+{"batch": "other_agency", "text": "icy sidewalk outside store, nobody salted", "category": null, "topic": "snow_ice"}
+{"batch": "other_agency", "text": "Car double parked on Steinway St every morning blocking the bike lane.", "category": null, "topic": "illegal_parking"}
+{"batch": "other_agency", "text": "Truck parked in front of hydrant on 44th Ave and 21st St for two days.", "category": null, "topic": "illegal_parking"}
+{"batch": "other_agency", "text": "People keep parking on the sidewalk on Rockaway Blvd near the auto shop, have to walk in the street with my kid", "category": "Blocked - Construction", "topic": "illegal_parking"}
+{"batch": "other_agency", "text": "Commercial vans parked overnight on residential street, Avenue U Brooklyn", "category": null, "topic": "illegal_parking"}
+{"batch": "other_agency", "text": "Someone is parked in the bus stop on Castle Hill Ave every evening.", "category": null, "topic": "illegal_parking"}
+{"batch": "other_agency", "text": "Car blocking my driveway, can't get out for work. 147-20 Rockaway Blvd Queens.", "category": null, "topic": "blocked_driveway"}
+{"batch": "other_agency", "text": "blocked driveway again!!! same black SUV every night on Morris Park Ave", "category": null, "topic": "blocked_driveway"}
+{"batch": "other_agency", "text": "Partial blocked driveway - vehicle overhanging my curb cut, can't get my car out. Gerritsen Beach.", "category": null, "topic": "blocked_driveway"}
+{"batch": "other_agency", "text": "What do I do if someone blocks my driveway at night? Do I call 311 or the police?", "category": null, "topic": "blocked_driveway"}
+{"batch": "other_agency", "text": "Abandoned car with no plates sitting on Bay St, Staten Island for over a month. Windows smashed.", "category": null, "topic": "abandoned_vehicle"}
+{"batch": "other_agency", "text": "derelict vehicle flat tires covered in leaves, Barnes Ave bronx", "category": null, "topic": "abandoned_vehicle"}
+{"batch": "other_agency", "text": "There's a burned-out car on Sutphin Blvd near 109th Ave. Been there since last week.", "category": null, "topic": "abandoned_vehicle"}
+{"batch": "other_agency", "text": "Old van hasn't moved in months, expired registration, taking up spaces on Dahill Rd.", "category": null, "topic": "abandoned_vehicle"}
+{"batch": "other_agency", "text": "I got a parking ticket even though the meter was broken on Court St. How do I dispute it?", "category": null, "topic": "parking_ticket"}
+{"batch": "other_agency", "text": "Paid my ticket twice by mistake, how do I get a refund?", "category": null, "topic": "parking_ticket"}
+{"batch": "other_agency", "text": "Ticketed for street cleaning but the sign was covered by a tree branch. W 181st St & Wadsworth Ave.", "category": "Line/Marking - Faded", "topic": "parking_ticket"}
+{"batch": "other_agency", "text": "my car was towed and i dont know where it is", "category": null, "topic": "parking_ticket"}
+{"batch": "other_agency", "text": "Got a ticket for parking in a no standing zone but the curb paint is completely gone. Want to contest.", "category": "Line/Marking - Faded", "topic": "parking_ticket"}
+{"batch": "other_agency", "text": "Tree fell across the road on Shore Rd near Fort Hamilton after the wind last night. Blocking one lane.", "category": null, "topic": "tree_down"}
+{"batch": "other_agency", "text": "huge tree down on parked cars, 168th st jamaica queens", "category": null, "topic": "tree_down"}
+{"batch": "other_agency", "text": "Large branch hanging over the sidewalk on Pelham Pkwy, cracked and ready to fall on someone.", "category": null, "topic": "tree_branch"}
+{"batch": "other_agency", "text": "Dead tree in front of my house on Arthur Kill Rd, leaning toward the power lines.", "category": null, "topic": "tree_down"}
+{"batch": "other_agency", "text": "Broken branches all over the sidewalk after the storm, Prospect Park West", "category": null, "topic": "tree_branch"}
+{"batch": "other_agency", "text": "Who removes a fallen tree from a city sidewalk? Been there 4 days.", "category": null, "topic": "tree_down"}
+{"batch": "other_agency", "text": "Tree split in half, part of it resting on the guardrail along the Henry Hudson Pkwy service road.", "category": "Guard Rail - Street", "topic": "tree_branch"}
+{"batch": "other_agency", "text": "Tree branches covering the stop sign at 99th St and 37th Ave. You can't see it until you're in the intersection.", "category": null, "topic": "tree_overgrown"}
+{"batch": "other_agency", "text": "overgrown tree blocking the street light and the one way sign, Hollis Ave", "category": null, "topic": "tree_overgrown"}
+{"batch": "other_agency", "text": "Please prune the tree on Westervelt Ave, it's hiding the school crossing sign.", "category": null, "topic": "tree_overgrown"}
+{"batch": "other_agency", "text": "Street tree needs pruning, branches hitting the 2nd floor windows. E 21st St Manhattan.", "category": null, "topic": "tree_overgrown"}
+{"batch": "other_agency", "text": "Blue mailbox knocked over on the corner of Utopia Pkwy and 73rd Ave.", "category": "Defective Hardware", "topic": "mailbox"}
+{"batch": "other_agency", "text": "Mailbox door broken and hanging open, mail could get stolen. Jerome Ave, Bronx.", "category": null, "topic": "mailbox"}
+{"batch": "other_agency", "text": "who fixes a damaged mailbox on the street?", "category": null, "topic": "mailbox"}
+{"batch": "other_agency", "text": "Scaffolding on W 72nd St has been up for 4 years with no work happening. Lights under it are out too.", "category": null, "topic": "scaffolding"}
+{"batch": "other_agency", "text": "Sidewalk shed blocking the whole sidewalk at Nostrand Ave & Lincoln Rd, people walking in the street.", "category": "Blocked - Construction", "topic": "scaffolding"}
+{"batch": "other_agency", "text": "scaffold planks loose, debris falling onto sidewalk, Lexington Ave near E 59th", "category": "Unsafe Worksite", "topic": "scaffolding"}
+{"batch": "other_agency", "text": "Demolition site on Webster Ave leaving bricks and dust all over the sidewalk. No fence.", "category": "Unsafe Worksite", "topic": "demolition_debris"}
+{"batch": "other_agency", "text": "Construction debris from the building demo is piled in the street on 37th Rd, Woodside.", "category": null, "topic": "demolition_debris"}
+{"batch": "other_agency", "text": "Dumpster from renovation left in the roadway with no reflectors, almost hit it at night. Forest Hills.", "category": null, "topic": "demolition_debris"}
+{"batch": "other_agency", "text": "Street flooded and smells like sewage, Canarsie", "category": null, "topic": "flooding"}
+{"batch": "other_agency", "text": "rats coming out of garbage piles on Delancey St", "category": null, "topic": "garbage"}
+{"batch": "other_agency", "text": "Traffic light pole leaning badly after a crash at Bay Pkwy and 86th St.", "category": "Guard Rail - Street", "topic": "traffic_signal"}
+{"batch": "other_agency", "text": "Can I get a street light added to my dark dead-end block in Great Kills?", "category": null, "topic": "street_light"}
+{"batch": "other_agency", "text": "Water main valve cover sticking up out of the street on Fort Washington Ave, cars keep hitting it.", "category": "Defective Hardware", "topic": "water_main"}
+{"batch": "mixed", "text": "Large pothole in the right lane of Atlantic Ave at Nostrand Ave, Brooklyn. About 2 feet wide and deep enough that cars are swerving into the next lane.", "category": "Pothole", "topic": "pothole"}
+{"batch": "mixed", "text": "pothole on 31st st and ditmars blvd queens, been there a while", "category": "Pothole", "topic": "pothole"}
+{"batch": "mixed", "text": "There is a deep pothole right in front of the bus stop on Grand Concourse near E 161st St in the Bronx. Buses splash everyone waiting.", "category": "Pothole", "topic": "pothole"}
+{"batch": "mixed", "text": "Multiple potholes along Hylan Blvd between New Dorp Ln and Tysens Ln, Staten Island. My tire almost blew out last night.", "category": "Pothole", "topic": "pothole"}
+{"batch": "mixed", "text": "Pothole at the corner of W 96th St and Amsterdam Ave, Manhattan, northbound side. Cyclists are hitting it.", "category": "Pothole", "topic": "pothole"}
+{"batch": "mixed", "text": "The road is sinking in the middle of Bay Ridge Pkwy near 4th Ave, Brooklyn. Looks like a hole is opening under the asphalt, maybe 3 ft across.", "category": "Cave-in", "topic": "cave-in"}
+{"batch": "mixed", "text": "sinkhole forming on Woodhaven blvd at Metropolitan ave queens. pavement collapsed partly, cones were put by neighbors", "category": "Cave-in", "topic": "cave-in"}
+{"batch": "mixed", "text": "Street collapse near the curb on Webster Ave and E 180th St, Bronx. You can see a void under the pavement.", "category": "Cave-in", "topic": "cave-in"}
+{"batch": "mixed", "text": "The whole block of Ocean Ave between Ave J and Ave K in Brooklyn is cracked and crumbling, not one pothole but the entire surface is falling apart.", "category": "Rough, Pitted or Cracked Roads", "topic": "cracked road"}
+{"batch": "mixed", "text": "Victory Blvd near Clove Rd, Staten Island - road surface badly cracked and uneven for about 200 feet.", "category": "Rough, Pitted or Cracked Roads", "topic": "cracked road"}
+{"batch": "mixed", "text": "roads on 21st st in astoria are super rough, like driving on gravel. cracks everywhere", "category": "Rough, Pitted or Cracked Roads", "topic": "cracked road"}
+{"batch": "mixed", "text": "Steel plate on Lexington Ave at E 53rd St, Manhattan, bangs loudly every time a truck goes over it. It goes all night and nobody can sleep.", "category": "Plate Condition - Noisy", "topic": "road plate"}
+{"batch": "mixed", "text": "Road plate on Flatbush Ave near Church Ave has shifted about a foot and there is an open gap on one side. Brooklyn.", "category": "Plate Condition - Shifted", "topic": "road plate"}
+{"batch": "mixed", "text": "There's a steel plate on Northern Blvd at 82nd St Queens that isnt covering the trench anymore, you can see the hole underneath.", "category": "Plate Condition - Open", "topic": "road plate"}
+{"batch": "mixed", "text": "The metal plate on Fordham Rd by Jerome Ave is super slippery when wet, a motorcycle slid on it this morning. Bronx.", "category": "Plate Condition - Anti-Skid", "topic": "road plate"}
+{"batch": "mixed", "text": "Crosswalk lines at E 14th St and 1st Ave, Manhattan, are almost completely worn off. Drivers don't see where to stop.", "category": "Line/Marking - Faded", "topic": "faded marking"}
+{"batch": "mixed", "text": "They repaved Rockaway Blvd near 150th St in Queens two weeks ago and never put the lane lines back. Total chaos at rush hour.", "category": "Line/Marking - After Repaving", "topic": "markings after repaving"}
+{"batch": "mixed", "text": "Lane markings on Richmond Ave near the mall are gone, Staten Island", "category": "Line/Marking - Faded", "topic": "faded marking"}
+{"batch": "mixed", "text": "Construction company on Myrtle Ave and Wyckoff Ave (Brooklyn/Queens border) has the whole lane and sidewalk blocked with no detour signs.", "category": "Blocked - Construction", "topic": "construction blockage"}
+{"batch": "mixed", "text": "Worksite on W 34th St near 10th Ave, Manhattan, has open trench with no fence or barriers. Pedestrians walking right next to it.", "category": "Unsafe Worksite", "topic": "unsafe worksite"}
+{"batch": "mixed", "text": "construction dumpster on Bedford ave near N 7th st brooklyn overflowing, debris all over the street and no reflectors on it", "category": "Dumpster - Construction Waste", "topic": "construction dumpster"}
+{"batch": "mixed", "text": "Guard rail on the Bruckner Expressway service road near Hunts Point Ave is bent and hanging into the lane. Bronx.", "category": "Guard Rail - Street", "topic": "guard rail"}
+{"batch": "mixed", "text": "The crash cushion barrels at the exit ramp on Shore Pkwy near Bay 8th St are smashed and some are missing. Brooklyn.", "category": "Crash Cushion Defect", "topic": "crash cushion"}
+{"batch": "mixed", "text": "Somebody spray-painted graffiti all over the highway barrier on Cross Bay Blvd, Queens.", "category": "Defacement", "topic": "graffiti"}
+{"batch": "mixed", "text": "The street was dug up for a gas job last month on Morris Park Ave at Williamsbridge Rd, Bronx, and the patch they left is already sinking and broken.", "category": "Failed Street Repair", "topic": "failed repair"}
+{"batch": "mixed", "text": "Pothole on Forest Ave and Jewett Ave Staten Island. its huge", "category": "Cave-in", "topic": "pothole"}
+{"batch": "mixed", "text": "Crosswalk paint totally faded outside PS school on Linden Blvd, Queens. Kids cross here every day.", "category": "Line/Marking - After Repaving", "topic": "faded marking"}
+{"batch": "mixed", "text": "Steel plate making loud clanking noise on Broadway near W 72nd St, Manhattan.", "category": "Plate Condition - Shifted", "topic": "road plate"}
+{"batch": "mixed", "text": "Cracked asphalt and loose stones all over Kings Hwy near E 16th St, Brooklyn.", "category": "Pothole", "topic": "cracked road"}
+{"batch": "mixed", "text": "Open excavation on Jamaica Ave at 168th St Queens, workers left for the day and only one cone is there.", "category": "Blocked - Construction", "topic": "unsafe worksite"}
+{"batch": "mixed", "text": "pot hole outside my building on Castle Hill ave bronx, near Westchester ave", "category": null, "topic": "pothole"}
+{"batch": "mixed", "text": "Manhole area on Court St near Atlantic Ave in Brooklyn has a deep depression around it, cars bounce hard.", "category": null, "topic": "road depression"}
+{"batch": "mixed", "text": "There are three potholes in a row on Queens Blvd eastbound right after Union Tpke. Please fill them before winter gets worse.", "category": null, "topic": "pothole"}
+{"batch": "mixed", "text": "Utility company trench on E 86th St and 2nd Ave, Manhattan was restored badly, the patch is higher than the road and has a lip.", "category": null, "topic": "failed repair"}
+{"batch": "mixed", "text": "Construction debris and a dumpster left on the street on Arthur Kill Rd, Staten Island, for over a month with no permit sign visible.", "category": null, "topic": "construction dumpster"}
+{"batch": "mixed", "text": "Huge pothole on Utica Ave at Eastern Pkwy in Brooklyn AND the whole intersection floods every time it rains. The water hides the hole so you can't see it.", "category": "Pothole", "topic": "pothole + flooding"}
+{"batch": "mixed", "text": "construction on 5th ave near 23rd st manhattan blocking a lane and they start jackhammering at 6am. noise is unbearable", "category": "Blocked - Construction", "topic": "construction + noise"}
+{"batch": "mixed", "text": "The street is caving in near the hydrant on Parsons Blvd at 45th Ave, Queens, and there's water bubbling up through the cracks. I think a pipe is leaking.", "category": "Cave-in", "topic": "cave-in + water leak"}
+{"batch": "mixed", "text": "Traffic light at Tremont Ave and Southern Blvd in the Bronx is out and the crosswalk lines are basically invisible. Dangerous combo.", "category": "Line/Marking - Faded", "topic": "signal + faded crosswalk"}
+{"batch": "mixed", "text": "Steel plate on Smith St, Brooklyn is loose and noisy, and it also slid over so now the edge is sticking up.", "category": "Plate Condition - Shifted", "topic": "plate noisy + shifted"}
+{"batch": "mixed", "text": "On Merrick Blvd near Liberty Ave, Queens, a work zone has no barriers and they left a dumpster blocking the bike lane.", "category": "Unsafe Worksite", "topic": "worksite + dumpster"}
+{"batch": "mixed", "text": "pothole on hylan blvd plus the streetlight above it is out so at night you cant see it at all. staten island", "category": "Defective Hardware", "topic": "pothole + streetlight"}
+{"batch": "mixed", "text": "There's a pothole and a cracked sidewalk right at the corner of Lenox Ave and W 125th St in Manhattan. Someone tripped on the curb yesterday.", "category": null, "topic": "pothole + sidewalk"}
+{"batch": "mixed", "text": "Roadwork on Coney Island Ave near Ave M, Brooklyn: crews left an open trench and the plate they used is shifted. Also lots of dust everywhere.", "category": null, "topic": "worksite + plate"}
+{"batch": "mixed", "text": "After they repaved Astoria Blvd, Queens, there are no lane lines and also a manhole cover sticking up an inch above the road.", "category": null, "topic": "markings + hardware"}
+{"batch": "mixed", "text": "Cave in on Boston Rd near Pelham Pkwy, Bronx, and a bus stop sign got knocked down next to it.", "category": null, "topic": "cave-in + sign"}
+{"batch": "mixed", "text": "Graffiti on the guard rail along FDR service road near E 20th st and the rail itself is dented in. Manhattan.", "category": null, "topic": "defacement + guard rail"}
+{"batch": "mixed", "text": "Potholes on Victory Blvd and also a car has been abandoned near them for weeks. Staten Island, near Willowbrook Park.", "category": null, "topic": "pothole + abandoned car"}
+{"batch": "mixed", "text": "contractor on Ditmars blvd left a mess, rough road where they dug and they park trucks on the sidewalk every day", "category": null, "topic": "failed repair + parking"}
+{"batch": "mixed", "text": "Flooding at 3rd Ave and E 149th St in the Bronx every rain, and the catch basin looks clogged. Road also cracked badly there.", "category": null, "topic": "flooding + cracked road"}
+{"batch": "mixed", "text": "Building construction at Kent Ave, Williamsburg: sidewalk closed with no alternate path, and the construction noise goes past 8pm on weekends.", "category": null, "topic": "construction + noise"}
+{"batch": "mixed", "text": "Street sign missing at Hillside Ave and 188th St Queens, and the stop line paint is gone too.", "category": null, "topic": "sign + faded marking"}
+{"batch": "mixed", "text": "There's a pothole on Fulton St, Brooklyn and the street is also full of trash from a construction dumpster nearby.", "category": "Defacement", "topic": "pothole + dumpster"}
+{"batch": "mixed", "text": "Plate on Amsterdam Ave is open on one side and water is pooling in the trench underneath. Manhattan, around W 110th.", "category": "Plate Condition - Open", "topic": "plate + water"}
+{"batch": "mixed", "text": "Cracks all over Rockaway Beach Blvd in Queens and a broken guard rail at the curve near Beach 116th St.", "category": "Crash Cushion Defect", "topic": "cracked road + guard rail"}
+{"batch": "mixed", "text": "road is bad here", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "fix this already!!!", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "Something is wrong with the street near my building, can someone come look?", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "theres a hole", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "The road on my block is terrible. Please send someone.", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "construction again ugh", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "Brooklyn. bad street.", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "my street needs repaving honestly the whole neighborhood does", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "Something metal in the road making noise", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "It's dangerous near the school, please fix", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "not sure who to report to but the road near the park is messed up", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "Queens, the usual spot. Same problem as always.", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "help", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "There is a problem on the corner, cars keep hitting it", "category": null, "topic": "vague"}
+{"batch": "mixed", "text": "the lines are gone", "category": "Pothole", "topic": "vague"}
+{"batch": "mixed", "text": "I reported this pothole on Linden Blvd and 114th St in Queens 3 weeks ago and nothing happened. It's bigger now.", "category": "Pothole", "topic": "follow-up pothole"}
+{"batch": "mixed", "text": "My car was damaged by a pothole on the Grand Central service road last night. Bent rim and flat tire. Who pays for this?", "category": null, "topic": "vehicle damage claim"}
+{"batch": "mixed", "text": "This is my FOURTH complaint about the noisy steel plate on Lafayette Ave, Brooklyn. Service request was closed saying 'no action needed'. It's still there!!", "category": "Plate Condition - Noisy", "topic": "follow-up road plate"}
+{"batch": "mixed", "text": "following up on the cave in on Morris Ave Bronx. city put cones 10 days ago and no one came back. cones blew away", "category": "Cave-in", "topic": "follow-up cave-in"}
+{"batch": "mixed", "text": "Your system says the pothole on Richmond Terrace was repaired but I drove by today and it's exactly the same. Please reopen.", "category": null, "topic": "follow-up closed incorrectly"}
+{"batch": "mixed", "text": "I tripped at an unprotected worksite on W 57th St and hurt my knee. I want to file a complaint and know how to get compensated.", "category": null, "topic": "injury claim"}
+{"batch": "mixed", "text": "Second time reporting: the crosswalk at Bedford Ave and Ave U is still faded. Kids nearly got hit.", "category": "Line/Marking - Faded", "topic": "follow-up faded marking"}
+{"batch": "mixed", "text": "how long does it take??? reported the hole on 3rd ave in bay ridge in october", "category": null, "topic": "follow-up delay"}
+{"batch": "mixed", "text": "The contractor's repair on my street in Flushing failed again. This is the third patch in a year. Escalating to my council member.", "category": "Failed Street Repair", "topic": "follow-up failed repair"}
+{"batch": "mixed", "text": "my tire got shredded on a shifted road plate on Canal st manhattan. who is responsible, the city or the contractor?", "category": null, "topic": "vehicle damage claim"}
+{"batch": "mixed", "text": "Still waiting on my service request about the construction blocking our driveway on Seaview Ave, Staten Island. It's been a month.", "category": "Unsafe Worksite", "topic": "follow-up construction"}
+{"batch": "mixed", "text": "I've called 311 five times about the sinkhole outside my house in Canarsie. Each time I get a new number and nothing happens. What do I do now?", "category": null, "topic": "escalation"}
+{"batch": "mixed", "text": "Pothole on Pelham Pkwy came back after they filled it 2 weeks ago. Same exact spot.", "category": null, "topic": "follow-up recurring pothole"}
+{"batch": "mixed", "text": "My windshield cracked from loose gravel on a badly repaired street in Astoria. I have photos. Where do I send them?", "category": null, "topic": "vehicle damage claim"}
+{"batch": "mixed", "text": "Update: the dumpster I reported on Dean St is still there and now its leaking something onto the road.", "category": null, "topic": "follow-up dumpster"}
+{"batch": "mixed", "text": "How long does the city usually take to fix a pothole after it's reported?", "category": null, "topic": "repair timeline"}
+{"batch": "mixed", "text": "Who is responsible for a cave-in - the city, the water department, or a utility company?", "category": null, "topic": "responsibility"}
+{"batch": "mixed", "text": "What is the deadline to file a notice of claim against the city if my car got damaged by a pothole?", "category": null, "topic": "notice of claim"}
+{"batch": "mixed", "text": "how do i report a steel plate thats loose? is that a 311 thing or do i call the contractor", "category": null, "topic": "plate reporting"}
+{"batch": "mixed", "text": "If a contractor dug up my street and did a bad restoration, who makes them fix it?", "category": null, "topic": "contractor restoration"}
+{"batch": "mixed", "text": "Does the city have to know about a pothole before they're liable for damage? I heard something about a prior written notice rule.", "category": null, "topic": "prior notice rule"}
+{"batch": "mixed", "text": "What's the difference between a pothole and a cave-in when filing a report?", "category": null, "topic": "category question"}
+{"batch": "mixed", "text": "Can I check the status of my 311 service request online? I lost my confirmation number.", "category": null, "topic": "status lookup"}
+{"batch": "mixed", "text": "Are construction companies allowed to block a whole lane without a permit posted?", "category": null, "topic": "construction permit rules"}
+{"batch": "mixed", "text": "what hours are construction crews allowed to work in nyc? the noise starts super early", "category": null, "topic": "work hours"}
+{"batch": "mixed", "text": "Who fixes faded crosswalks, and how often does the city repaint them?", "category": null, "topic": "marking repaint schedule"}
+{"batch": "mixed", "text": "If my service request gets closed but the problem isn't fixed, can I appeal or reopen it?", "category": null, "topic": "reopen request"}
+{"batch": "mixed", "text": "Is the city responsible for potholes on highways like the BQE or is that the state?", "category": null, "topic": "jurisdiction"}
+{"batch": "mixed", "text": "How long do contractors have to fix a failed street restoration after they're notified?", "category": null, "topic": "restoration timeline"}
+{"batch": "mixed", "text": "what info should i include in a report so it actually gets fixed faster? cross streets? photos?", "category": null, "topic": "reporting tips"}

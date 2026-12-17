@@ -12,3 +12,5 @@ uvicorn.pid
 *.zip
 .DS_Store
 ._*
+backup/
+.en
