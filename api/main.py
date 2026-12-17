@@ -26,12 +26,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy import Column, DateTime, Float, Integer, String, Text, create_engine
 from sqlalchemy.orm import Session, declarative_base
 
-from api.rag import NOT_FOUND_MESSAGE, Regulations, explain as llm_explain, provider_info
+from api.rag import NOT_FOUND_MESSAGE, Regulations, explain as llm_explain, parse_complaint, parse_complaint_fallback, provider_info
 
 load_dotenv()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.path.join(ROOT, "models", "delay_model.joblib")
-DB_URL = os.getenv("DB_URL", f"sqlite:///{os.path.join(ROOT, 'data', 'confirmations.db')}")  # 수업 MariaDB: mysql+pymysql://manager:...@localhost:53301/sql_db
+DB_URL = os.getenv("DB_URL") or f"sqlite:///{os.path.join(ROOT, 'data', 'confirmations.db')}"  # 수업 MariaDB: mysql+pymysql://manager:...@localhost:53301/sql_db
 RISK_LEVELS = [(0.5, "high"), (0.25, "medium"), (0.0, "low")]
 
 app = FastAPI(title="311 민원 처리 지연 예측 지원", version="0.2", description="AI 는 예측과 근거만, 판단은 담당자")
@@ -54,6 +54,20 @@ class Confirmation(Base):
     decision = Column(String(16))          # accept | override
     staff_note = Column(Text, default="")
     payload = Column(Text)                 # /advise 응답 원문
+
+
+class Submission(Base):
+    __tablename__ = "submissions"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    created_at = Column(DateTime, default=datetime.now)
+    raw_text = Column(Text, default="")
+    summary_ko = Column(String(256), default="")
+    descriptor = Column(String(64)); borough = Column(String(32)); incident_zip = Column(String(16), default="")
+    community_board = Column(String(64), default="")
+    open_data_channel_type = Column(String(32), default="ONLINE")
+    agency = Column(String(32), default="DOT")
+    question = Column(Text, default="")
+    status = Column(String(16), default="pending")  # pending | confirmed
 
 
 engine = create_engine(DB_URL, future=True)
@@ -107,7 +121,8 @@ def predict_core(c: Complaint):
 def health():
     with Session(engine) as s:
         n_conf = s.query(Confirmation).count()
-    return {"model": M is not None, "regulation_passages": len(REGS.docs), "llm": provider_info(), "confirmations": n_conf}
+        n_sub = s.query(Submission).count()
+    return {"model": M is not None, "regulation_passages": len(REGS.docs), "llm": provider_info(), "confirmations": n_conf, "submissions": n_sub}
 
 
 @app.post("/predict")
@@ -148,6 +163,79 @@ def advise(c: Advise):
             "confirmed": False, "confirm_required_by": "담당자", "generated_at": datetime.now().isoformat(timespec="seconds")}
 
 
+class Intake(BaseModel):
+    text: str = Field(..., examples=["브롱크스 10466 도로가 크게 함몰됐습니다. 어디서 수리하나요?"])
+    lang: str = Field("ko", pattern="^(ko|en)$")
+
+
+@app.post("/intake")
+def intake(req: Intake):
+    if not req.text.strip():
+        raise HTTPException(400, "민원 내용을 입력하세요.")
+    now_iso = datetime.now().isoformat(timespec="seconds")
+    descriptors = M["cats"]["descriptor"] if M is not None else [
+        "Pothole", "Cave-in", "Defective Hardware", "Blocked - Construction",
+        "Failed Street Repair", "Rough, Pitted or Cracked Roads", "Plate Condition - Noisy",
+    ]
+    try:
+        parsed = parse_complaint(req.text, descriptors, now_iso)
+    except Exception:
+        parsed = parse_complaint_fallback(req.text, now_iso)
+    try:
+        dt = datetime.fromisoformat(parsed["created_date"])
+    except ValueError:
+        dt = datetime.now()
+        parsed["created_date"] = dt.isoformat(timespec="seconds")
+    with Session(engine) as s:
+        row = Submission(
+            created_at=dt,
+            raw_text=req.text.strip(),
+            summary_ko=parsed["summary_ko"],
+            descriptor=parsed["descriptor"],
+            borough=parsed["borough"],
+            incident_zip=parsed["incident_zip"],
+            community_board=parsed["community_board"],
+            open_data_channel_type=parsed["open_data_channel_type"],
+            agency=parsed["agency"],
+            question=parsed["question"],
+            status="pending",
+        )
+        s.add(row)
+        s.commit()
+        s.refresh(row)
+        return {
+            "id": row.id,
+            "status": row.status,
+            "message": "민원이 접수되어 심사 중입니다. 잠시만 기다려주세요.",
+            "created_at": row.created_at.isoformat(timespec="seconds"),
+            "input_text": row.raw_text,
+            "parsed": parsed,
+            "stored_in": DB_URL.split(":")[0],
+        }
+
+
+@app.get("/submissions")
+def submissions(limit: int = 30):
+    with Session(engine) as s:
+        rows = s.query(Submission).order_by(Submission.id.desc()).limit(limit).all()
+        return [{
+            "id": f"SUB-{r.id}",
+            "submission_id": r.id,
+            "created_date": r.created_at.isoformat(timespec="seconds"),
+            "raw_text": r.raw_text,
+            "summary_ko": r.summary_ko,
+            "descriptor": r.descriptor,
+            "borough": r.borough,
+            "incident_zip": r.incident_zip,
+            "community_board": r.community_board,
+            "open_data_channel_type": r.open_data_channel_type,
+            "agency": r.agency,
+            "question": r.question,
+            "status": r.status,
+            "is_submission": True,
+        } for r in rows]
+
+
 # ---------- C5 담당자 확인 ----------
 class Confirm(BaseModel):
     descriptor: str; borough: str; incident_zip: str = ""
@@ -155,6 +243,7 @@ class Confirm(BaseModel):
     decision: str = Field("accept", pattern="^(accept|override)$")
     staff_note: str = ""
     payload: Optional[dict] = None
+    submission_id: Optional[int] = None
 
 
 @app.post("/confirm")
@@ -162,7 +251,12 @@ def confirm(c: Confirm):
     with Session(engine) as s:
         row = Confirmation(descriptor=c.descriptor, borough=c.borough, incident_zip=c.incident_zip, delay_probability=c.delay_probability,
                            risk_level=c.risk_level, decision=c.decision, staff_note=c.staff_note, payload=json.dumps(c.payload or {}, ensure_ascii=False))
-        s.add(row); s.commit(); s.refresh(row)
+        s.add(row)
+        if c.submission_id is not None:
+            sub = s.get(Submission, c.submission_id)
+            if sub is not None:
+                sub.status = "confirmed"
+        s.commit(); s.refresh(row)
         return {"id": row.id, "created_at": row.created_at.isoformat(timespec="seconds"), "decision": row.decision, "stored_in": DB_URL.split(":")[0]}
 
 

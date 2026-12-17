@@ -26,6 +26,12 @@
   .item:hover { border-color:#b9c6da; background:#fafcff; } .item.sel { border-color:var(--brand); background:var(--brand-2); }
   .item .t { font-weight:600; } .item .m { font-size:12px; color:var(--muted); grid-column:1 / span 2; }
   .item .when { font-size:12px; color:var(--muted); text-align:right; }
+  .item.new-sub { border-left:3px solid var(--brand); }
+  .pill { display:inline-block; font-size:10px; font-weight:700; padding:1px 6px; border-radius:999px; margin-right:5px; vertical-align:middle; }
+  .pill.pending { background:#fff3e0; color:#b45309; }
+  .pill.done { background:#e8f5e9; color:var(--low); }
+  .raw-box { background:#f8fafd; border:1px solid #dbe4f3; border-radius:8px; padding:9px 12px; font-size:13px; line-height:1.5; }
+  header a.nav { text-decoration:none; color:var(--brand); background:var(--brand-2); padding:5px 10px; border-radius:7px; font-size:12px; font-weight:600; }
   .btn { border:0; border-radius:8px; padding:9px 14px; font-size:14px; cursor:pointer; font-weight:600; }
   .btn.primary { background:var(--brand); color:#fff; } .btn.ghost { background:var(--brand-2); color:var(--brand); }
   .btn.small { padding:5px 10px; font-size:12px; font-weight:500; } .btn:disabled { opacity:.5; cursor:default; }
@@ -64,6 +70,7 @@
   <h1>311 Delay Advisor</h1>
   <span class="tag">담당자용. 접수된 민원의 지연 위험과 규정 근거를 보여 줍니다. AI는 예측과 근거만, 판단은 담당자.</span>
   <span class="status" id="status"><span class="dot"></span>서버 확인 중</span>
+  <a class="nav" href="/static/submit.html">+ 민원 접수 페이지</a>
 </header>
 <div class="steps">
   <div class="step on" id="s1"><b>1</b>왼쪽 목록에서 민원을 클릭하세요</div>
@@ -73,7 +80,7 @@
 <main>
   <section class="panel">
     <h2>접수 대기 민원 <span class="stage human">D1</span>
-      <span class="toolbar"><label class="muted">설명 언어</label><select id="lang"><option value="ko">한국어</option><option value="en">English</option></select></span></h2>
+      <span class="toolbar"><button class="btn small ghost" onclick="loadInbox()">새로고침</button><label class="muted">설명 언어</label><select id="lang"><option value="ko">한국어</option><option value="en">English</option></select></span></h2>
     <div class="inbox" id="inbox"><div class="muted">불러오는 중…</div></div>
     <details><summary>직접 입력 (목록에 없는 민원)</summary>
       <div class="field"><label>민원 유형</label><select id="descriptor"><option>Pothole</option><option>Cave-in</option><option>Defective Hardware</option><option>Blocked - Construction</option><option>Failed Street Repair</option><option>Rough, Pitted or Cracked Roads</option><option>Plate Condition - Noisy</option><option>Graffiti (학습에 없는 유형, 거절 예시)</option></select></div>
@@ -111,10 +118,21 @@ function fmt(dt) { const d = new Date(dt); return `${d.getMonth()+1}/${d.getDate
 function setStep(n) { [1,2,3].forEach(i => { const e = $('s'+i); e.classList.toggle('on', i===n); e.classList.toggle('done', i<n); }); }
 
 async function loadInbox() {
-  const rows = await (await fetch(API + '/static/samples.json')).json();
-  $('inbox').innerHTML = rows.map((r, i) => `<div class="item" id="it${i}" onclick="select(${i})">
-    <span class="t">${esc(KO[r.descriptor] || r.descriptor)} <span class="muted">  ${esc(r.descriptor)}</span></span><span class="when">${fmt(r.created_date)}</span>
-    <span class="m">${esc(r.borough)} / ZIP ${esc(r.incident_zip)} / ${esc(r.open_data_channel_type)} / #${esc(r.id)}</span></div>`).join('');
+  const [subs, samples] = await Promise.all([
+    fetch(API + '/submissions', { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []),
+    fetch(API + '/static/samples.json', { cache: 'no-store' }).then(r => r.json()).catch(() => [])
+  ]);
+  const rows = [...subs, ...samples];
+  $('inbox').innerHTML = rows.map((r, i) => {
+    const tag = r.is_submission
+      ? (r.status === 'confirmed' ? '<span class="pill done">확인완료</span>' : '<span class="pill pending">심사중</span>')
+      : '';
+    const subline = r.summary_ko ? `<span class="m" style="color:#374151">${esc(r.summary_ko)}</span>` : '';
+    return `<div class="item ${r.is_submission ? 'new-sub' : ''}" id="it${i}" onclick="select(${i})">
+      <span class="t">${tag}${esc(KO[r.descriptor] || r.descriptor)} <span class="muted">  ${esc(r.descriptor)}</span></span><span class="when">${fmt(r.created_date)}</span>
+      ${subline}
+      <span class="m">${esc(r.borough)} / ZIP ${esc(r.incident_zip || '-')} / ${esc(r.open_data_channel_type)} / #${esc(r.id)}</span></div>`;
+  }).join('');
   window._rows = rows;
 }
 function select(i) { document.querySelectorAll('.item').forEach(e => e.classList.remove('sel')); $('it'+i).classList.add('sel'); analyze(window._rows[i]); }
@@ -134,17 +152,25 @@ function passages(ps) {
 }
 function qButtons(desc) {
   const qs = QUESTIONS[desc] || QUESTIONS['default'];
-  return qs.map(q => `<button class="btn small q" onclick="askQ(${JSON.stringify(q)})">${esc(q)}</button>`).join('') +
+  return qs.map(q => `<button class="btn small q" data-q="${esc(q)}" onclick="askQ(this.dataset.q)">${esc(q)}</button>`).join('') +
     `<input id="freeq" placeholder="직접 질문 입력 후 Enter" style="flex:1;min-width:220px;padding:6px 9px;border:1px solid var(--line);border-radius:8px" onkeydown="if(event.key==='Enter')askQ(this.value)">`;
 }
 async function analyze(c) {
   current = c; setStep(2);
   $('out').innerHTML = '<div class="empty">XGBoost 예측과 규정 검색 중…</div>';
-  const r = await fetch(API + '/advise', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...c, lang: $('lang').value}) });
+  const body = {
+    descriptor: c.descriptor, borough: c.borough, created_date: c.created_date,
+    agency: c.agency || 'DOT', incident_zip: c.incident_zip || '', community_board: c.community_board || '',
+    open_data_channel_type: c.open_data_channel_type || 'ONLINE', lang: $('lang').value
+  };
+  if (c.question) body.question = c.question;
+  const r = await fetch(API + '/advise', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
   if (!r.ok) { const t = await r.json().catch(() => ({detail:r.statusText})); $('out').innerHTML = `<div class="answer refused"><span class="stage code">거절</span>${esc(t.detail)}</div>`; return; }
   const d = await r.json(); last = d; const p = d.prediction; const refused = d.guidance.answer.includes('근거 없음');
+  const rawHtml = c.raw_text ? `<div class="raw-box"><b>민원인 원문:</b> ${esc(c.raw_text)}</div>` : '';
   $('out').innerHTML = `<div class="result">
-    <div class="head"><span class="title">${esc(KO[c.descriptor] || c.descriptor)} / ${esc(c.borough)}</span><span class="sub">접수 ${fmt(c.created_date)} / ZIP ${esc(c.incident_zip)} / #${esc(c.id)}</span></div>
+    <div class="head"><span class="title">${esc(KO[c.descriptor] || c.descriptor)} / ${esc(c.borough)}</span><span class="sub">접수 ${fmt(c.created_date)} / ZIP ${esc(c.incident_zip || '-')} / #${esc(c.id)}</span></div>
+    ${rawHtml}
     <div><span class="stage code">D2 / F1 / C1</span><b>지연 위험</b> <span class="muted">,  XGBoost가 과거 24.7만 건으로 계산</span></div>
     <div class="risk">${gauge(p.delay_probability, p.risk_level)}
       <div><div style="margin-bottom:8px"><span class="badge ${p.risk_level}">${p.risk_level === 'high' ? '높음' : p.risk_level === 'medium' ? '보통' : '낮음'}</span> ${p.risk_flag ? '<span class="chip">위험 표시 대상 (상위 20%)</span>' : '<span class="chip">통상 처리</span>'}</div>
@@ -168,9 +194,10 @@ async function askQ(q) {
 async function confirmIt(decision) {
   const p = last.prediction;
   const r = await fetch(API + '/confirm', { method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ descriptor:current.descriptor, borough:current.borough, incident_zip:current.incident_zip, delay_probability:p.delay_probability, risk_level:p.risk_level, decision, staff_note:'', payload:last }) });
+    body: JSON.stringify({ descriptor:current.descriptor, borough:current.borough, incident_zip:current.incident_zip || '', delay_probability:p.delay_probability, risk_level:p.risk_level, decision, staff_note:current.summary_ko || '', payload:last, submission_id:current.submission_id ?? null }) });
   const c = await r.json(); setStep(3);
   $('confirmed').innerHTML = `<p class="ok" style="margin:8px 0 0">저장 완료. 기록 #${c.id} (${c.decision === 'accept' ? '예측 수용' : '담당자 판단'}) ${c.created_at}</p>`;
+  loadInbox();
   loadConfirmations();
 }
 async function loadConfirmations() {
@@ -179,11 +206,13 @@ async function loadConfirmations() {
     rows.map(r => `<tr><td>${r.id}</td><td>${esc(r.created_at)}</td><td>${esc(KO[r.descriptor] || r.descriptor)}</td><td>${esc(r.borough)}</td><td>${(r.delay_probability*100).toFixed(0)}%</td><td><span class="badge ${r.risk_level}">${r.risk_level}</span></td><td>${r.decision === 'accept' ? '예측 수용' : '담당자 판단'}</td></tr>`).join('') + '</table>' : '<span class="muted">아직 없음</span>';
 }
 (async () => {
-  try { const h = await (await fetch(API + '/health')).json();
+  try { const h = await (await fetch(API + '/health', { cache: 'no-store' })).json();
     $('status').innerHTML = `<span class="dot on"></span>모델 ${h.model ? '로드' : '없음'} / 규정 문단 ${h.regulation_passages}개 / LLM ${h.llm.provider ? h.llm.provider + ' (' + h.llm.model + ')' : '미연결'} / 검색 ${h.llm.retriever}`;
   } catch (e) { $('status').innerHTML = '<span class="dot"></span>서버 연결 안 됨'; }
   loadInbox(); loadConfirmations();
 })();
+window.addEventListener('focus', () => { loadInbox(); loadConfirmations(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadInbox(); loadConfirmations(); } });
 </script>
 </body>
 </html>
