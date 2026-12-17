@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>311 민원 접수</title>
+<style>
+  :root {
+    --bg:#f3f5f8; --card:#fff; --ink:#1c2430; --muted:#6b7684; --line:#e3e7ee;
+    --brand:#1f4e9c; --brand-2:#e8effa; --brand-hover:#183e7d;
+    --high:#c62828; --medium:#ef8f00; --low:#2e7d32; --llm:#b45309;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size:14px; }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:12px 28px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; }
+  header .tag { font-size:12px; color:var(--muted); }
+  header .right { margin-left:auto; display:flex; align-items:center; gap:14px; font-size:12px; color:var(--muted); }
+  header a.nav { text-decoration:none; color:var(--brand); background:var(--brand-2); padding:6px 11px; border-radius:7px; font-weight:600; }
+  header a.nav:hover { background:#dbe7fa; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#bbb; margin-right:6px; }
+  .dot.on { background:var(--low); }
+
+  .wrap { max-width:1200px; margin:0 auto; padding:18px 28px 36px; display:grid; gap:16px; }
+  .intake-grid { display:grid; grid-template-columns: 1.2fr 1fr; gap:16px; align-items:stretch; }
+  @media (max-width: 920px) { .intake-grid { grid-template-columns:1fr; } }
+
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; display:flex; flex-direction:column; }
+  .panel h2 { font-size:14px; margin:0 0 10px; color:var(--ink); font-weight:700; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .panel-sub { font-size:12px; color:var(--muted); margin:-4px 0 12px; line-height:1.5; }
+
+  .input-box {
+    width:100%; flex:1; min-height:220px; resize:vertical;
+    padding:14px 16px; border:1.5px solid var(--line); border-radius:10px;
+    font-size:14px; line-height:1.65; font-family:inherit; color:var(--ink); background:#fff;
+    transition:border-color .15s, background .25s, box-shadow .15s;
+  }
+  .input-box:focus { outline:none; border-color:var(--brand); box-shadow:0 0 0 3px rgba(31,78,156,.12); }
+  .input-box.flash { background:#eef5ff; border-color:var(--brand); }
+
+  .actions { display:flex; gap:8px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+  .hint { margin-left:auto; font-size:11px; color:var(--muted); }
+  .btn { border:0; border-radius:8px; padding:10px 16px; font-size:13px; cursor:pointer; font-weight:600; font-family:inherit; transition:background .15s, opacity .15s; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+  .btn.primary { background:var(--brand); color:#fff; }
+  .btn.primary:hover { background:var(--brand-hover); }
+  .btn.ghost { background:var(--brand-2); color:var(--brand); }
+  .btn.ghost:hover { background:#dbe7fa; }
+  .btn.outline { background:#fff; border:1px solid var(--line); color:var(--ink); }
+  .btn.outline:hover { border-color:#b9c6da; background:#fafcff; }
+  .btn.small { padding:5px 10px; font-size:12px; font-weight:500; }
+  .btn:disabled { opacity:.5; cursor:default; }
+
+  .examples { display:flex; flex-direction:column; gap:8px; max-height:360px; overflow:auto; padding-right:2px; }
+  .ex-card {
+    border:1px solid var(--line); border-radius:10px; padding:10px 12px; cursor:pointer;
+    transition:border-color .15s, background .15s; display:grid; gap:5px;
+  }
+  .ex-card:hover { border-color:#8fb0e3; background:#f8fbff; }
+  .ex-card.sel { border-color:var(--brand); background:var(--brand-2); }
+  .ex-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .ex-title { font-weight:700; font-size:13px; }
+  .ex-text { font-size:12.5px; color:#374151; line-height:1.5; }
+  .ex-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px; }
+
+  .pill { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px; }
+  .pill.warn { background:#fdecea; color:var(--high); }
+  .pill.mid { background:#fff3e0; color:#c66900; }
+  .pill.ok { background:#e8f5e9; color:var(--low); }
+  .pill.err { background:#f3e5f5; color:#6a1b9a; }
+  .pill.pending { background:#fff3e0; color:#b45309; padding:4px 10px; font-size:12px; }
+
+  .stage { font-size:11px; font-weight:700; padding:2px 7px; border-radius:4px; }
+  .stage.llm { background:#fde7c8; color:#7c3a00; }
+  .toast { font-size:12px; color:var(--brand); font-weight:600; opacity:0; transition:opacity .2s; }
+  .toast.show { opacity:1; }
+  .muted { color:var(--muted); font-size:12px; }
+
+  /* 심사 중 / 접수 완료 배너 */
+  .status-panel { display:none; }
+  .status-panel.show { display:flex; }
+  .review-box {
+    background:#f4f8ff; border:1.5px solid #bfd3f4; border-radius:12px; padding:22px 24px;
+    display:grid; gap:14px;
+  }
+  .review-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .review-icon {
+    width:42px; height:42px; border-radius:50%; background:var(--brand); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;
+  }
+  .review-title { font-size:18px; font-weight:700; margin:0; color:var(--ink); }
+  .review-sub { font-size:13px; color:#495463; margin:4px 0 0; }
+  .parsed-chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .pchip { background:#fff; border:1px solid #d5e0f2; border-radius:7px; padding:5px 10px; font-size:12px; }
+  .pchip b { color:var(--muted); font-weight:600; margin-right:5px; }
+  .orig-text { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; color:#374151; line-height:1.55; }
+  .error-box { background:#fdecea; border-left:4px solid var(--high); padding:12px 14px; border-radius:8px; color:#7f1d1d; line-height:1.5; }
+  .loading-box { padding:26px 0; text-align:center; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>311 도로 민원 접수</h1>
+  <span class="tag">민원 내용을 입력하면 LLM이 자동 분류하여 담당자 대시보드로 전달합니다.</span>
+  <div class="right">
+    <span id="status"><span class="dot"></span>서버 확인 중</span>
+    <a class="nav" href="/static/dashboard.html">담당자 대시보드 →</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="intake-grid">
+    <!-- 왼쪽: 단일 자연어 입력창 -->
+    <section class="panel">
+      <h2><span class="stage llm">LLM</span> 민원 내용 입력</h2>
+      <p class="panel-sub">위치(자치구·우편번호), 도로 문제 상황, 궁금한 점을 편하게 적어주세요. 오른쪽 예시를 클릭하면 자동 입력됩니다.</p>
+
+      <textarea id="complaintText" class="input-box"
+        placeholder="예: 브롱크스 10466 근처 도로가 크게 함몰됐습니다. 주말인데 수리가 오래 걸릴까요? 어느 기관이 처리하나요?"
+        onkeydown="if((event.ctrlKey || event.metaKey) && event.key === 'Enter'){ event.preventDefault(); submitComplaint(); }"></textarea>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="submitBtn" onclick="submitComplaint()">민원 접수하기</button>
+        <button type="button" class="btn outline" onclick="clearInput()">지우기</button>
+        <span class="toast" id="fillToast">예시가 입력되었습니다</span>
+        <span class="hint">Ctrl + Enter 로 접수</span>
+      </div>
+    </section>
+
+    <!-- 오른쪽: 클릭 시 자동 입력되는 예시 문장들 -->
+    <section class="panel">
+      <h2>예시 민원 <span class="muted" style="font-weight:400">클릭하면 왼쪽 입력창에 자동 입력</span></h2>
+      <p class="panel-sub">예시를 클릭해 입력창에 채우거나, 「바로 접수」를 눌러 테스트해보세요.</p>
+      <div class="examples" id="examples"></div>
+    </section>
+  </div>
+
+  <!-- 접수 상태 / 심사 중 메시지 영역 -->
+  <section class="panel status-panel" id="statusPanel">
+    <div id="statusBody"></div>
+  </section>
+</div>
+
+<script>
+const API = location.origin;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const KO = {
+  "Pothole": "포트홀",
+  "Cave-in": "도로 함몰",
+  "Defective Hardware": "도로 시설물 결함",
+  "Blocked - Construction": "공사 통행 차단",
+  "Failed Street Repair": "도로 보수 불량",
+  "Rough, Pitted or Cracked Roads": "노면 거칠음·균열",
+  "Plate Condition - Noisy": "철판 소음"
+};
+
+const EXAMPLES = [
+  {
+    title: "도로 함몰 · 관할 기관 문의",
+    pill: ["warn", "고위험 예시"],
+    text: "브롱크스 우편번호 10466 도로가 갑자기 크게 함몰됐습니다. 지금 주말 오전인데 수리가 오래 걸릴까요? 어느 기관이 수리하고 며칠 안에 담당 기관이 확인되나요?"
+  },
+  {
+    title: "포트홀 신고 · 처리 기한",
+    pill: ["ok", "포트홀 예시"],
+    text: "브루클린 11223 주택가 도로에 깊은 포트홀이 생겨서 차량 타이어가 위험합니다. 모바일 앱으로 신고하는데 DOT에서 보통 며칠 안에 포트홀을 메워주나요?"
+  },
+  {
+    title: "도로 시설물 결함 · 서면 통지 규정",
+    pill: ["mid", "시설물 결함"],
+    text: "맨해튼 10016 한밤중에 도로 시설물이 파손돼 있습니다. 도로 결함으로 시에 소송이나 배상을 청구하려면 사전에 어떤 서면 통지가 필요한가요?"
+  },
+  {
+    title: "공사 통행 차단 · 안전 조치",
+    pill: ["mid", "공사 차단"],
+    text: "스태튼아일랜드 10302에서 도로 공사 때문에 차선이 막혀 있고 방호벽도 없이 도로가 파여 있습니다. 위험한 미보호 굴착 구간은 어떻게 조치해야 하나요?"
+  },
+  {
+    title: "도로 보수 불량 · 손해배상 기한",
+    pill: ["warn", "보수 불량"],
+    text: "브롱크스 10454에서 얼마 전 보수한 도로가 다시 다 깨져서 전화로 신고합니다. 차량 피해 배상 청구는 감사원에 며칠 안에 접수해야 하나요?"
+  },
+  {
+    title: "도로 외 민원 (낙서) · 거절 테스트",
+    pill: ["err", "미학습 유형"],
+    text: "맨해튼 10004 건물 외벽에 스프레이 낙서(그래피티)가 심하게 되어 있습니다. 빨리 지워주세요."
+  }
+];
+
+function renderExamples() {
+  $('examples').innerHTML = EXAMPLES.map((ex, i) => `
+    <div class="ex-card" onclick="fillExample(${i}, this)">
+      <div class="ex-top">
+        <span class="ex-title">${esc(ex.title)}</span>
+        <span class="pill ${ex.pill[0]}">${esc(ex.pill[1])}</span>
+      </div>
+      <div class="ex-text">${esc(ex.text)}</div>
+      <div class="ex-foot">
+        <span class="muted">클릭하여 입력창에 채우기</span>
+        <button type="button" class="btn small ghost" onclick="event.stopPropagation(); fillAndSubmit(${i}, this.closest('.ex-card'))">바로 접수</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function fillExample(i, el) {
+  document.querySelectorAll('.ex-card').forEach(c => c.classList.remove('sel'));
+  if (el) el.classList.add('sel');
+  const box = $('complaintText');
+  box.value = EXAMPLES[i].text;
+  box.focus();
+  box.classList.remove('flash');
+  void box.offsetWidth;
+  box.classList.add('flash');
+  setTimeout(() => box.classList.remove('flash'), 600);
+  const t = $('fillToast');
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function fillAndSubmit(i, el) {
+  fillExample(i, el);
+  submitComplaint();
+}
+
+function clearInput() {
+  document.querySelectorAll('.ex-card').forEach(c => c.classList.remove('sel'));
+  $('complaintText').value = '';
+  $('complaintText').focus();
+}
+
+function startNew() {
+  clearInput();
+  $('statusPanel').classList.remove('show');
+  $('complaintText').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function submitComplaint() {
+  const text = $('complaintText').value.trim();
+  if (!text) {
+    alert('민원 내용을 입력하거나 오른쪽 예시를 선택해주세요.');
+    $('complaintText').focus();
+    return;
+  }
+  const panel = $('statusPanel');
+  panel.classList.add('show');
+  $('submitBtn').disabled = true;
+  $('statusBody').innerHTML = '<div class="loading-box">민원을 접수하고 있습니다… 잠시만 기다려주세요.</div>';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  try {
+    const r = await fetch(API + '/intake', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ text, lang: 'ko' })
+    });
+    if (!r.ok) {
+      const t = await r.json().catch(() => ({detail: r.statusText}));
+      $('statusBody').innerHTML = `<div class="error-box"><b>접수 실패 (${r.status})</b><br>${esc(t.detail)}</div>`;
+      return;
+    }
+    const d = await r.json();
+    const ps = d.parsed;
+    $('statusBody').innerHTML = `
+      <div class="review-box">
+        <div class="review-head">
+          <div class="review-icon">✓</div>
+          <div>
+            <p class="review-title">민원이 접수되어 심사 중입니다. 잠시만 기다려주세요.</p>
+            <p class="review-sub">접수 번호 <b>#${d.id}</b> · 접수 시각 ${esc(d.created_at)} · 담당자가 맞는 부서로 배정합니다.</p>
+          </div>
+          <span class="pill pending" style="margin-left:auto">심사 중</span>
+        </div>
+
+        <div class="orig-text"><b>접수된 내용:</b> ${esc(d.input_text)}</div>
+
+        <div class="parsed-chips">
+          <span class="pchip"><b>요약</b>${esc(ps.summary_ko || '-')}</span>
+          <span class="pchip"><b>분류 유형 (AI 추정)</b>${ps.descriptor ? `${esc(KO[ps.descriptor] || ps.descriptor)} (${esc(ps.descriptor)})` : '담당자 확인 예정'}</span>
+          <span class="pchip"><b>자치구 (AI 추정)</b>${esc(ps.borough || '담당자 확인 예정')}</span>
+          <span class="pchip"><b>ZIP</b>${esc(ps.incident_zip || '미입력')}</span>
+          <span class="pchip"><b>채널</b>${esc(ps.open_data_channel_type)}</span>
+        </div>
+
+        <div class="actions" style="margin-top:4px">
+          <a class="btn primary" href="/static/citizen.html?id=${d.id}">접수번호로 처리 상황 확인 →</a>
+          <a class="btn outline" href="/static/dashboard.html">담당자 대시보드 (시연용)</a>
+          <button type="button" class="btn outline" onclick="startNew()">새 민원 작성</button>
+        </div>
+      </div>
+    `;
+    $('complaintText').value = '';
+    document.querySelectorAll('.ex-card').forEach(c => c.classList.remove('sel'));
+    refreshStatus();
+  } catch (err) {
+    $('statusBody').innerHTML = `<div class="error-box">요청 실패: ${esc(err.message)}</div>`;
+  } finally {
+    $('submitBtn').disabled = false;
+  }
+}
+
+async function refreshStatus() {
+  try {
+    const h = await (await fetch(API + '/health')).json();
+    $('status').innerHTML = `<span class="dot on"></span>LLM ${h.llm.provider ? h.llm.provider + ' (' + h.llm.model + ')' : '미연결'} / 접수 민원 ${h.submissions ?? 0}건`;
+  } catch (e) {
+    $('status').innerHTML = '<span class="dot"></span>서버 연결 안 됨';
+  }
+}
+
+renderExamples();
+refreshStatus();
+</script>
+</body>
+</html>

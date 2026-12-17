@@ -7,6 +7,7 @@ ai_cls_23-2_LLM_App_main.py 의 유료(OpenAI)/무료(로컬) LLM 전환 구조�
   둘 다 langchain_openai.ChatOpenAI 하나로 호출한다. 설정이 없으면 LLM 설명 없이 문단만 반환.
 - 거절 규칙: 검색 점수가 기준 미만이면 LLM 을 부르지 않고 NOT_FOUND_MESSAGE. LLM 도 문단에 답이 없으면 같은 문장으로 답하게 지시.
 """
+import json
 import os
 import re
 
@@ -100,9 +101,142 @@ def llm():
     return _LLM
 
 
-def chat(system, user):
+def strip_think(text):
+    return re.sub(r"<think>.*?</think>", "", text or "", flags=re.S).strip()
+def chat(system, user, max_tokens=None):
     from langchain_core.messages import HumanMessage, SystemMessage
-    return llm().invoke([SystemMessage(content=system), HumanMessage(content=user)]).content.strip()
+    model = llm()
+    if max_tokens is not None:
+        model = model.bind(max_tokens=max_tokens)
+    return strip_think(model.invoke([SystemMessage(content=system), HumanMessage(content=user)]).content)
+
+
+def parse_complaint(text, descriptors, now_iso):
+    """자연어 민원 문장을 LLM으로 구조화(유형·자치구·ZIP·시간·규정 질문)해 JSON dict 반환."""
+    if not llm():
+        raise RuntimeError("LLM이 연결되지 않았습니다. .env의 LLM_PROVIDER 설정을 확인하세요.")
+    desc_list = ", ".join(descriptors)
+    system = (
+        "You are an NYC 311 street-condition intake parser. "
+        "Extract structured fields from the citizen's free-text complaint (Korean or English) and return ONLY a valid JSON object (no markdown, no explanation).\n"
+        f"Allowed trained descriptors: [{desc_list}].\n"
+        "Rules:\n"
+        "- descriptor: pick the closest allowed descriptor if this is a street/road condition issue. "
+        "If it is clearly NOT a street condition issue (e.g., graffiti, noise, trash, parking), output a short English label like 'Graffiti' or 'Noise' so downstream validation rejects it.\n"
+        "- borough: MUST be one of ['BROOKLYN', 'BRONX', 'MANHATTAN', 'QUEENS', 'STATEN ISLAND']. "
+        "Map Korean names (브루클린->BROOKLYN, 브롱크스->BRONX, 맨해튼->MANHATTAN, 퀸즈->QUEENS, 스태튼아일랜드->STATEN ISLAND) or infer from ZIP (100-102 MANHATTAN, 103 STATEN ISLAND, 104 BRONX, 112 BROOKLYN, 111/113/114/116 QUEENS). Default 'MANHATTAN' if unknown.\n"
+        "- incident_zip: 5-digit ZIP string if present, else ''.\n"
+        "- community_board: string like '12 BRONX' if mentioned, else ''.\n"
+        "- open_data_channel_type: one of ['ONLINE', 'PHONE', 'MOBILE', 'UNKNOWN'], default 'ONLINE'.\n"
+        f"- created_date: ISO-8601 'YYYY-MM-DDTHH:MM:SS', default '{now_iso}' unless a specific date/time is mentioned.\n"
+        "- agency: default 'DOT'.\n"
+        "- question: concise English question for searching NYC 311/DOT road regulations based on what the user asked or reported.\n"
+        "- summary_ko: 1-sentence Korean summary of the complaint."
+    )
+    raw = chat(system, text.strip(), max_tokens=400)
+    m = re.search(r"\{.*\}", raw, flags=re.S)
+    if not m:
+        raise ValueError(f"LLM 응답에서 JSON을 찾지 못했습니다: {raw[:120]}")
+    data = json.loads(m.group(0))
+    borough = str(data.get("borough") or "MANHATTAN").upper().strip()
+    if borough not in {"BROOKLYN", "BRONX", "MANHATTAN", "QUEENS", "STATEN ISLAND"}:
+        borough = "MANHATTAN"
+    channel = str(data.get("open_data_channel_type") or "ONLINE").upper().strip()
+    if channel not in {"ONLINE", "PHONE", "MOBILE", "UNKNOWN"}:
+        channel = "ONLINE"
+    return {
+        "descriptor": str(data.get("descriptor") or "Pothole").strip(),
+        "borough": borough,
+        "incident_zip": re.sub(r"[^0-9]", "", str(data.get("incident_zip") or ""))[:5],
+        "community_board": str(data.get("community_board") or "").strip(),
+        "open_data_channel_type": channel,
+        "created_date": str(data.get("created_date") or now_iso).strip(),
+        "agency": str(data.get("agency") or "DOT").strip() or "DOT",
+        "question": str(data.get("question") or "").strip(),
+        "summary_ko": str(data.get("summary_ko") or "").strip(),
+    }
+
+
+def parse_complaint_fallback(text, now_iso):
+    """LLM 미연결/오류 시에도 민원 접수가 실패하지 않도록 규칙 기반으로 핵심 항목을 추출."""
+    t = text.strip()
+    low = t.lower()
+
+    desc_rules = [
+        (["낙서", "그래피티", "graffiti"], "Graffiti"),
+        (["함몰", "꺼졌", "꺼짐", "싱크홀", "cave-in", "cave in"], "Cave-in"),
+        (["시설물", "맨홀", "배수구", "hardware"], "Defective Hardware"),
+        (["공사", "차단", "방호벽", "굴착", "construction", "blocked"], "Blocked - Construction"),
+        (["보수 불량", "보수한", "다시 깨", "failed street repair", "failed repair"], "Failed Street Repair"),
+        (["철판", "소음", "plate"], "Plate Condition - Noisy"),
+        (["균열", "거칠", "패임", "cracked", "rough", "pitted"], "Rough, Pitted or Cracked Roads"),
+        (["포트홀", "구멍", "pothole"], "Pothole"),
+    ]
+    descriptor = "Pothole"
+    for kws, label in desc_rules:
+        if any(k in low for k in kws):
+            descriptor = label
+            break
+
+    z = re.search(r"\b(\d{5})\b", t)
+    incident_zip = z.group(1) if z else ""
+
+    borough = ""
+    for kws, b in [
+        (["브롱크스", "bronx"], "BRONX"),
+        (["브루클린", "brooklyn"], "BROOKLYN"),
+        (["맨해튼", "맨하탄", "manhattan"], "MANHATTAN"),
+        (["퀸즈", "queens"], "QUEENS"),
+        (["스태튼", "staten"], "STATEN ISLAND"),
+    ]:
+        if any(k in low for k in kws):
+            borough = b
+            break
+    if not borough and incident_zip:
+        p3 = incident_zip[:3]
+        if p3 in ("100", "101", "102"):
+            borough = "MANHATTAN"
+        elif p3 == "103":
+            borough = "STATEN ISLAND"
+        elif p3 == "104":
+            borough = "BRONX"
+        elif p3 == "112":
+            borough = "BROOKLYN"
+        elif p3 in ("111", "113", "114", "116"):
+            borough = "QUEENS"
+    borough = borough or "MANHATTAN"
+
+    channel = "ONLINE"
+    if any(k in low for k in ["전화", "phone", "call"]):
+        channel = "PHONE"
+    elif any(k in low for k in ["모바일", "앱", "mobile", "app"]):
+        channel = "MOBILE"
+
+    q_rules = [
+        (["감사원", "배상 청구", "손해배상", "comptroller", "claim"], "Within how many days must a notice of claim be served on the Comptroller?"),
+        (["서면 통지", "소송", "written notice", "sued"], "What written notice is required before the city can be sued for a street defect?"),
+        (["방호벽", "굴착", "미보호", "unprotected", "opening"], "What should I do about an unprotected street opening?"),
+        (["함몰", "어느 기관", "담당 기관", "cave-in", "cave in"], "Who repairs a cave-in and within how many days is the responsible agency identified?"),
+        (["포트홀", "며칠", "보수 기한", "pothole"], "How many days does DOT take to fill most potholes?"),
+    ]
+    question = ""
+    for kws, q in q_rules:
+        if any(k in low for k in kws):
+            question = q
+            break
+
+    summary_ko = t if len(t) <= 60 else t[:57] + "..."
+    return {
+        "descriptor": descriptor,
+        "borough": borough,
+        "incident_zip": incident_zip,
+        "community_board": "",
+        "open_data_channel_type": channel,
+        "created_date": now_iso,
+        "agency": "DOT",
+        "question": question,
+        "summary_ko": summary_ko,
+    }
 
 
 def explain(question, passages, lang="en"):

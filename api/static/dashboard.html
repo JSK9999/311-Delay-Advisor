@@ -66,7 +66,8 @@
   .esc.triage { margin-top:0; }
   .filters { display:flex; gap:6px; flex-wrap:wrap; } .filters select { padding:4px 8px; border:1px solid var(--line); border-radius:6px; font-size:12px; }
   .item .src { font-size:11px; padding:1px 6px; border-radius:4px; background:#eef1f5; color:var(--ink); }
-  .item .src.citizen { background:#fde7c8; color:#7c3a00; }
+  .item .src.citizen, .item .src.submit { background:#fde7c8; color:#7c3a00; }
+  header a.nav { white-space:nowrap; text-decoration:none; color:var(--brand); background:var(--brand-2); padding:5px 10px; border-radius:7px; font-size:12px; font-weight:600; }
   .st { font-size:11px; padding:1px 6px; border-radius:4px; font-weight:600; }
   .st.new { background:#fff4e5; color:#8a4b00; } .st.back { background:#fdecea; color:var(--high); } .st.sent { background:var(--brand-2); color:var(--brand); } .st.done { background:#e6f4ea; color:var(--low); }
   .quote { background:#fafbfd; border:1px solid var(--line); border-radius:8px; padding:9px 12px; line-height:1.6; }
@@ -90,6 +91,7 @@
   <h1>311 Delay Advisor</h1>
   <span class="tag">담당자용. 모든 민원을 한 접수함에서 분류, 배정하고 지연 위험과 규정 근거를 봅니다. AI는 추천, 예측, 근거만, 판단은 담당자.</span>
   <span class="status" id="status"><span class="dot"></span>서버 확인 중</span>
+  <a class="nav" href="/static/submit.html">+ 민원 접수</a> <a class="nav" href="/static/citizen.html">질문 창구</a>
 </header>
 <div class="steps">
   <div class="step on" id="s1"><b>1</b>왼쪽 접수함에서 민원을 고르세요</div>
@@ -141,7 +143,7 @@ const QUESTIONS = {
   "default": ["What defects in a contractor's street restoration can be reported?", "Within how many days must a notice of claim be served on the Comptroller?", "What is the pothole repair deadline in Seoul, Korea? (근거 없는 질문 예시)"]
 };
 const BOROUGHS = ['BROOKLYN', 'BRONX', 'MANHATTAN', 'QUEENS', 'STATEN ISLAND'];
-const SOURCE = {citizen:'민원인 창구', '311':'311 접수', staff:'직접 접수'};
+const SOURCE = {citizen:'민원인 창구', submit:'민원 접수 페이지', '311':'311 접수', staff:'직접 접수'};
 const REASON = {no_passage:'AI 답변 불가: 관련 문단 없음', llm_not_found:'AI 답변 불가: 문단에 답 없음', ai_answered:'AI 가 문서로 안내함 (처리 이력 참고)'};
 const DEPT_STATUS = {assigned:'부서 확인 전', accepted:'부서 수용', returned:'부서 반려'};
 const ITEMS = {};
@@ -164,7 +166,7 @@ async function loadInbox() {
   $('inbox').innerHTML = rows.length ? rows.map(e => `<div class="item ${e.id === sel ? 'sel' : ''}" id="it${e.id}" onclick="openItem(${e.id})">
     <span class="t">${e.category ? esc(e.category_ko || e.category) + ` <span class="muted">${esc(e.category)}</span>` : '<span class="muted">유형 미분류</span>'}</span><span class="when">${fmt(e.created_at)}</span>
     <span class="m"><span class="src ${esc(e.source)}">${SOURCE[e.source] || esc(e.source)}</span> ${stateChip(e)}
-      ${e.source === 'citizen' ? esc(e.question.length > 38 ? e.question.slice(0, 38) + '…' : e.question) : `${esc(e.borough || '')} / ZIP ${esc(e.incident_zip || '-')} / ${esc(e.channel || '-')}`} / #${e.id}${e.sr_id ? ' (311 #' + esc(e.sr_id) + ')' : ''}</span></div>`).join('')
+      ${['citizen', 'submit'].includes(e.source) ? esc(e.summary_ko || (e.question.length > 38 ? e.question.slice(0, 38) + '…' : e.question)) : `${esc(e.borough || '')} / ZIP ${esc(e.incident_zip || '-')} / ${esc(e.channel || '-')}`} / #${e.id}${e.sr_id ? ' (311 #' + esc(e.sr_id) + ')' : ''}</span></div>`).join('')
     : '<div class="muted">해당하는 민원 없음</div>';
 }
 async function loadMeta() {
@@ -194,7 +196,7 @@ function render(e) {
   const deptView = $('view').value;
   const head = `<div class="head"><span class="title">${e.category ? esc(e.category_ko || e.category) + ' / ' + esc(e.category) : '유형 미분류'}${e.borough ? ' · ' + esc(e.borough) : ''}</span>
     <span class="sub">${SOURCE[e.source] || ''} · 접수 ${fmt(e.created_at)} · #${e.id}${e.sr_id ? ' (311 #' + esc(e.sr_id) + ')' : ''}</span></div>`;
-  const text = e.source === 'citizen' ? `<div class="quote">${esc(e.question)}${e.reason ? `<div class="muted" style="margin-top:4px">${REASON[e.reason] || ''} → 담당자 처리</div>` : ''}</div>` : '';
+  const text = ['citizen', 'submit'].includes(e.source) ? `<div class="quote">${e.summary_ko ? `<b>AI 요약:</b> ${esc(e.summary_ko)}<br>` : ''}${esc(e.question)}${e.reason ? `<div class="muted" style="margin-top:4px">${REASON[e.reason] || ''} → 담당자 처리</div>` : ''}</div>` : '';
   const returned = e.dept_status === 'returned' ? `<div class="returned">반려됨: <b>${esc(e.dept_ko)}</b> · 사유: ${esc(e.dept_note)} → 다른 부서로 다시 배정하세요</div>` : '';
   const log = e.log.length ? `<details class="log"><summary>처리 이력 ${e.log.length}건</summary>${e.log.map(x => `<div>${esc(x)}</div>`).join('')}</details>` : '';
   $('out').innerHTML = `<div class="result">${head}${text}${returned}
@@ -339,7 +341,7 @@ async function askQ(q) {
 async function confirmIt(decision) {
   if (!pred) return;
   const r = await post('/confirm', { descriptor: current.descriptor, borough: current.borough, incident_zip: current.incident_zip, delay_probability: pred.delay_probability,
-    risk_level: pred.risk_level, decision, staff_note: `접수함 #${sel}`, payload: last || {prediction: pred} });
+    risk_level: pred.risk_level, decision, staff_note: `접수함 #${sel}`, payload: last || {prediction: pred}, submission_id: sel });
   const c = await r.json(); setStep(3);
   $('confirmed').innerHTML = `<p class="ok" style="margin:8px 0 0">저장 완료. 기록 #${c.id} (${c.decision === 'accept' ? '예측 수용' : '담당자 판단'}) ${c.created_at}</p>`;
   loadConfirmations();
@@ -357,6 +359,7 @@ async function loadConfirmations() {
   const want = +new URLSearchParams(location.search).get('open');  // dashboard.html?open=3 으로 특정 민원 바로 열기
   if (want) openItem(want);
   setInterval(loadInbox, 15000);  // 민원인 창구에서 새로 들어온 민원 반영 (처리 화면은 그대로 둔다)
+  window.addEventListener('focus', () => { loadInbox(); loadConfirmations(); });  // 접수 페이지에서 돌아오면 바로 반영
 })();
 </script>
 </body>

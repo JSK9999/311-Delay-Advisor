@@ -19,7 +19,7 @@
 4. **무료 LLM 준비** (처음 한 번): https://ollama.com 에서 Ollama 설치 → **다른 터미널 창**에서 `ollama run llama3.2:1b`(약 1.3GB, RAM 4GB 노트북에서도 동작). 모델을 받고 프롬프트가 뜨면 그 창은 그대로 둔다(이게 LLM 서버).
 5. **설정 파일**: `cp .env.example .env` (윈도우 `copy .env.example .env`). 기본값이 Ollama라 고칠 것 없음.
 6. **서버 실행**: `uvicorn api.main:app --port 8080`. 첫 실행은 임베딩 모델(130MB)을 받느라 1분쯤. `Application startup complete`가 뜨면 끝.
-7. **브라우저**: 민원인 창구 http://localhost:8080/static/citizen.html , 담당자 화면 http://localhost:8080/static/dashboard.html → 왼쪽 접수함에서 민원 클릭 → 오른쪽에 부서 후보와 초안, 지연 확률, 규정 안내 → "이 부서로 배정", "예측 수용". 왼쪽 위 보기를 "부서 화면"으로 바꾸면 배정받은 부서 입장(수용, 반려, 답변). API 목록은 http://localhost:8080/docs
+7. **브라우저**: 민원 접수 페이지 http://localhost:8080/static/submit.html , 민원인 질문 창구 http://localhost:8080/static/citizen.html , 담당자 화면 http://localhost:8080/static/dashboard.html → 왼쪽 접수함에서 민원 클릭 → 오른쪽에 부서 후보와 초안, 지연 확률, 규정 안내 → "이 부서로 배정", "예측 수용". 왼쪽 위 보기를 "부서 화면"으로 바꾸면 배정받은 부서 입장(수용, 반려, 답변). API 목록은 http://localhost:8080/docs
 8. **(선택) 시연용 민원 채우기**: `python src/07_eval_routing.py --seed` → 합성 민원인 글 300건이 접수함에 들어간다(311 접수 샘플 10건은 서버가 처음 뜰 때 자동 등록).
 
 모델 파일(`models/delay_model.joblib`)과 규정 문서가 저장소에 들어 있어 데이터 다운로드, 학습 없이 바로 뜬다. 막히면 대개 2번(가상환경 안 켜짐)이나 4번(Ollama 창 닫힘). 학습까지 재현하려면 아래 1)-3).
@@ -60,7 +60,7 @@ uvicorn api.main:app --port 8080
 | C3 규정 검색(FAISS 또는 BM25) + LLM 설명(유료/무료 전환) + 거절 규칙 | `api/rag.py`, `data/regulations/` | F2 |
 | C4 담당자 대시보드 (통합 접수함 + 처리 화면, 부서 화면) | `api/static/dashboard.html` | F1, F2, F3 |
 | C5 담당자 확인 기록 DB (`/confirm`, SQLite 기본, MariaDB 선택) | `api/main.py` | 안전장치 |
-| C6 통합 접수함 (`/escalations`, `/complaints`, `/assign`, `/dept`, 같은 DB 파일, 엑셀용 CSV) + 유사 부서 추천 규칙 + 민원인 창구 | `api/main.py`, `api/routing.py`, `api/static/citizen.html` | F3, 안전장치 |
+| C6 통합 접수함 (`/escalations`, `/complaints`, `/assign`, `/dept`, 같은 DB 파일, 엑셀용 CSV) + 유사 부서 추천 규칙 + 민원 접수 페이지(`/intake`, LLM 구조화) + 민원인 질문 창구 | `api/main.py`, `api/routing.py`, `api/rag.py`, `api/static/submit.html`, `api/static/citizen.html` | F3, 안전장치 |
 | 데이터 수집, 정제 | `src/01_fetch.py`, `src/02_clean.py` | - |
 | 평가 | `src/03_train.py`(M1), `src/05_eval_rag.py`(M2), `src/07_eval_routing.py`(M3, `data/synthetic_citizen.jsonl`) | - |
 
@@ -80,7 +80,7 @@ uvicorn api.main:app --port 8080
 |---|---|---|
 | 수업 코드 기반 | `api/main.py`, `api/rag.py` | `ai_cls_23-2_LLM_App_main.py`(FastAPI + pydantic 요청 모델, OpenAI/로컬 LLM 전환, CORS)와 `ai_cls_24-2_RAG_App_main.py`(LangChain Document → FAISS 벡터 검색, HuggingFaceEmbeddings, NOT_FOUND 처리, SQLAlchemy DB)의 구조를 따라 본 과제 기능으로 다시 작성. 수업 코드를 그대로 복사한 부분은 없음 |
 | 수업 코드 기반 | `src/03_train.py` | `ml-code/ai_cls_9-2-1.XGBoost.ipynb`의 XGBoost 분류, 회귀, 변수 중요도 흐름을 311 데이터와 시간순 분리 평가로 확장 |
-| 직접 작성 | `src/01_fetch.py`, `02_clean.py`, `04_plots.py`, `05_eval_rag.py`, `06_diagram.py`, `07_eval_routing.py`, `api/routing.py`, `api/static/dashboard.html`, `api/static/citizen.html`, `data/golden_qa.json` | |
+| 직접 작성 | `src/01_fetch.py`, `02_clean.py`, `04_plots.py`, `05_eval_rag.py`, `06_diagram.py`, `07_eval_routing.py`, `api/routing.py`, `api/static/dashboard.html`, `api/static/citizen.html`, `api/static/submit.html`, `data/golden_qa.json` | |
 | AI 생성 합성 데이터 | `data/synthetic_citizen.jsonl` | 시연, M3 평가용 영어 민원 300건. 민원인 역할 AI 에이전트가 작성(실제 민원 아님, 실명, 연락처 없음) |
 | 외부 오픈소스 | XGBoost, scikit-learn, pandas, LangChain, FAISS, sentence-transformers, FastAPI, SQLAlchemy, rank_bm25 | 라이브러리로 사용 |
 | 데이터 | NYC Open Data "311 Service Requests from 2010 to Present"(erm2-nwe9). 규정 문서: NYC311 안내 페이지 2개, NYC 감사원 청구 안내, 행정법 7-201 해설(각 파일 첫 줄에 출처 URL) | |

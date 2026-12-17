@@ -25,7 +25,7 @@ DEPTS = [
      "kw_ko": ["신호등", "신호", "가로등", "보행등", "점멸"],
      "kw_en": ["traffic signal", "signal", "traffic light", "street light", "streetlight", "walk signal", "lamp", "light out", "lights out", "light pole", "street sign", "stop sign", "sign"]},
     {"key": "dot_construction", "ko": "교통국 도로공사 감독", "en": "DOT Street Construction (permits, work zones)", "in311": True, "sr": "Street Condition (Unsafe Worksite, Blocked - Construction)",
-     "kw_ko": ["도로공사", "공사장", "공사", "굴착", "작업장", "통제", "복공판"],
+     "kw_ko": ["도로공사", "공사장", "공사", "굴착", "작업장", "통제", "복공판", "철판"],
      "kw_en": ["construction", "work zone", "worksite", "excavation", "permit", "steel plate", "plate", "contractor", "utility", "gas company", "con ed", "dumpster", "restoration"],
      "cats": ["Unsafe Worksite", "Blocked - Construction", "Dumpster - Construction Waste", "Plate Condition - Noisy", "Plate Condition - Open",
               "Plate Condition - Shifted", "Plate Condition - Anti-Skid"]},

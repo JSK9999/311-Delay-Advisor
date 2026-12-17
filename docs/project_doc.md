@@ -39,7 +39,7 @@
 | P1 오래 걸릴 민원을 접수 시점에 구분 못 함 | F1 지연 위험 예측 | C1 XGBoost 분류, 회귀 모델 (`src/03_train.py`, `models/delay_model.joblib`) + C2 `POST /predict` (`api/main.py`) | M1 7일 초과 탐지 AUC, Recall (기준선: 유형×자치구 과거 지연율), 처리 일수 MAE (기준선: 유형 중앙값) | D1 신규 민원 입력 → D2 예상 일수, 지연 확률, 위험 등급 표시 |
 | P2 처리 기준, 책임 소재를 매번 찾음 | F2 근거 기반 규정 안내 | C3 규정 검색(FAISS 벡터 검색, BM25 선택) + LLM 설명(OpenAI/로컬 전환) + 거절 규칙 (`api/rag.py`, `data/regulations/`) + C2 `POST /ask`, `POST /advise` | M2 골든 Q&A 22문항 정답률, 출처 인용률, 근거 없는 질문 거절률 (기준선: LLM 단독) | D3 질문 → 근거 문단과 설명 표시, 근거 없는 질문은 거절 |
 | P1+P2 | F1+F2 결합 + 사람의 확인 | C2 `POST /advise` + C4 대시보드 (`api/static/dashboard.html`) + C5 확인 기록 DB (`POST /confirm`, SQLite 기본, MariaDB 선택) | - | D4 확인 버튼을 눌러야 기록이 저장되고, 그 전에는 어떤 조치도 자동 실행되지 않음 |
-| P3 부서를 가려 넘기는 시간, 부서 뺑뺑이 | F3 유사 부서 추천, 배정 메모와 안내문 초안 (+ F2 거절 시 담당자 이관) | C6 통합 접수함 (`data/confirmations.db`의 escalations 표, `/escalations`, `/complaints`, `/escalations/{id}/assign`, `/escalations/{id}/dept`, 엑셀용 `/escalations.csv`) + 부서 추천 규칙 (`api/routing.py`) + 민원인 창구 (`api/static/citizen.html`) + C4 접수함, 처리 화면 | M3 부서 추천 1순위, 3순위 안 정답률 (합성 민원 148건), 부서 후보 없음 비율 | D5 민원인 글 → 접수번호 발급 → D1 접수함에 "분류 필요" → AI 부서 후보와 초안 → 담당자 배정 → 부서 수용 또는 반려 → 답변 → 민원인이 접수번호로 확인 |
+| P3 부서를 가려 넘기는 시간, 부서 뺑뺑이 | F3 유사 부서 추천, 배정 메모와 안내문 초안 (+ F2 거절 시 담당자 이관) | C6 통합 접수함 (`data/confirmations.db`의 escalations 표, `/escalations`, `/complaints`, `/escalations/{id}/assign`, `/escalations/{id}/dept`, 엑셀용 `/escalations.csv`) + 부서 추천 규칙 (`api/routing.py`) + 민원 접수 페이지 (`api/static/submit.html`, `POST /intake`) + 민원인 질문 창구 (`api/static/citizen.html`) + C4 접수함, 처리 화면 | M3 부서 추천 1순위, 3순위 안 정답률 (합성 민원 148건), 부서 후보 없음 비율 | D5 민원인 글 → 접수번호 발급 → D1 접수함에 "분류 필요" → AI 부서 후보와 초안 → 담당자 배정 → 부서 수용 또는 반려 → 답변 → 민원인이 접수번호로 확인 |
 
 ## 4. 다이어그램
 
@@ -71,6 +71,7 @@
 | `GET /escalations` | C6 | status(active/open/assigned/answered/all), dept(부서 화면), limit | 통합 접수함 목록. 건마다 부서 후보(recommend), 후보별 배정 메모, 안내문 초안, 유형, 자치구 AI 추정, 처리 이력 |
 | `GET /escalations/{id}` | C6 | 접수번호 | 위와 같은 한 건 (민원인 조회, 처리 화면) |
 | `GET /escalations/{id}/recommend` | F3 | category | 담당자가 유형을 바꿨을 때 부서 후보, 초안 다시 계산 (저장 안 함) |
+| `POST /intake` | C6, F3 | text (자연어 민원) | 민원 접수 페이지(`submit.html`). LLM 이 유형, 자치구, ZIP, 요약, 규정 질문을 뽑아(실패 시 규칙 기반) 접수함에 등록. 유형, 자치구는 AI 추정으로만 표시 |
 | `POST /complaints` | C6 | descriptor, borough, incident_zip, created_date, channel, note | 담당자 직접 접수(전화 등) |
 | `POST /escalations/{id}/assign` | F3 | dept, note(배정 메모), citizen_message, category, borough | 담당자가 부서 배정, status=assigned |
 | `POST /escalations/{id}/dept` | F3 | action(accept/return), note(반려 사유 필수) | 부서 수용, 반려(반려 시 status=open 으로 311 담당자에게) |
@@ -79,7 +80,7 @@
 | `GET /categories`, `GET /departments` | C6, F3 | - | 311 유형 목록(한영, 과거 처리 일수 중앙값), 추천 대상 부서 12곳 |
 | `GET /health` | - | - | 모델, 문단 수, LLM 설정, 확인 기록 수 |
 
-FastAPI 자동 문서: `http://localhost:8080/docs`. 대시보드: `/static/dashboard.html` (`?dept=dot_signal` 은 부서 화면, `?open=7` 은 특정 민원 바로 열기). 민원인 창구: `/static/citizen.html`.
+FastAPI 자동 문서: `http://localhost:8080/docs`. 대시보드: `/static/dashboard.html` (`?dept=dot_signal` 은 부서 화면, `?open=7` 은 특정 민원 바로 열기). 민원인 창구: `/static/citizen.html`. 민원 접수 페이지: `/static/submit.html`.
 
 ## 6. 평가 결과
 
@@ -142,7 +143,7 @@ FastAPI 자동 문서: `http://localhost:8080/docs`. 대시보드: `/static/dash
 |---|---|---|---|
 | A 기획, 조사, 발표 | 권순재 | 문제 정의, 규정 문서 수집(`data/regulations/`), 비용 산정, 문서, 영상 | 이 문서 1, 2, 7절, 데모 영상 |
 | B 데이터, ML | 김재선 | C1: `src/01_fetch.py`, `02_clean.py`, `03_train.py`, `04_plots.py` | 정제 데이터, 모델, M1 결과, 그림 1-5 |
-| C 백엔드, RAG | 김동일 | C2, C3, C5: `api/main.py`, `api/rag.py`, `src/05_eval_rag.py`, 골든 Q&A | API 16개, M2 결과, 확인 기록 DB, 통합 접수함(C6), 부서 추천(F3) |
+| C 백엔드, RAG | 김동일 | C2, C3, C5: `api/main.py`, `api/rag.py`, `src/05_eval_rag.py`, 골든 Q&A | API 18개, M2 결과, 확인 기록 DB, 통합 접수함(C6), 부서 추천(F3) |
 | D 프론트엔드 | 최원호 | C4: `api/static/dashboard.html`, 시연 흐름 | 대시보드, 데모 장면 D1-D4 |
 
 ## 9. 개발 과정: 애자일, 스프린트 2회
@@ -153,7 +154,7 @@ FastAPI 자동 문서: `http://localhost:8080/docs`. 대시보드: `/static/dash
 |---|---|---|
 | **Sprint 1** (기획서 범위) | P1, P2 해결: 데이터 수집, 정제, XGBoost 지연 예측(F1), 규정 RAG와 거절 규칙(F2), 담당자 대시보드, 확인 기록 | C1-C5, M1, M2, 데모 D1-D4 |
 | **Sprint 1 리뷰** | 민원인 역할로 직접 써 보고(민원인 에이전트 시뮬레이션 포함) 문제 발견: (1) 문서에 없는 민원인 질문이 갈 곳이 없음 (2) 우편함, 하수구처럼 다른 부서 일을 가려 넘기는 기능이 없음 (3) 311 접수 민원과 민원인 글이 다른 화면에 나뉨 (4) AI가 문서로 안내하면 신고 자체가 기록되지 않음 | Sprint 2 백로그, P3 추가 |
-| **Sprint 2** | P3 해결: 통합 접수함(C6, 모든 민원 D1 하나로), 유사 부서 추천과 배정 메모, 안내문 초안(F3), 부서 수용, 반려와 처리 이력, 유형, 자치구 AI 추정 후 지연 예측 연결, 합성 민원 300건으로 추천 규칙 보강 | C6, `api/routing.py`, M3, 데모 D5 |
+| **Sprint 2** | P3 해결: 자연어 민원 접수 페이지(LLM 구조화), 통합 접수함(C6, 모든 민원 D1 하나로), 유사 부서 추천과 배정 메모, 안내문 초안(F3), 부서 수용, 반려와 처리 이력, 유형, 자치구 AI 추정 후 지연 예측 연결, 합성 민원 300건으로 추천 규칙 보강 | C6, `api/routing.py`, M3, 데모 D5 |
 | **다음 스프린트 후보** | 다국어 임베딩으로 한국어 검색, 담당자, 부서 로그인과 권한, 자주 이관되는 질문으로 규정 문서 보강, 민원별 영향 변수 설명, 실제 배정 기록으로 추천 정확도 재측정 | 10절 한계 참고 |
 
 Sprint 1의 원칙("AI는 예측과 근거만, 판단은 담당자")을 Sprint 2에도 그대로 적용했다. 부서는 AI가 정하지 않고 후보와 근거만 내며, 배정 버튼은 담당자가 누른다.

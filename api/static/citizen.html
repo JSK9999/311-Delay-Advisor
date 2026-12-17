@@ -33,7 +33,7 @@
 <body>
 <header>
   <h1>311 도로 민원 질문 창구</h1>
-  <span class="tag">도로 파손 처리 기준을 공식 안내 문서에서 찾아 답합니다. 문서에 근거가 없으면 AI가 답하지 않고 담당자에게 전달합니다. 공식 문서가 영어라 영어 질문이 정확합니다(한국어 질문은 담당자에게 전달될 수 있음).</span>
+  <span class="tag">도로 파손 처리 기준을 공식 안내 문서에서 찾아 답합니다. 문서에 근거가 없으면 AI가 답하지 않고 담당자에게 전달합니다. 공식 문서가 영어라 영어 질문이 정확합니다(한국어 질문은 담당자에게 전달될 수 있음). 도로 문제 신고는 <a href="/static/submit.html">민원 접수 페이지</a>에서 할 수 있습니다.</span>
 </header>
 <main>
   <section class="panel">
@@ -74,6 +74,8 @@ async function loadCats() {
   } catch (e) { /* 유형 목록 없이도 질문은 가능 */ }
 }
 loadCats();
+const wantId = new URLSearchParams(location.search).get('id');  // 민원 접수 페이지에서 넘어오면 바로 조회
+if (wantId) { $('eid').value = wantId; check(); }
 async function ask() {
   const q = $('q').value.trim(); if (!q) return;
   $('askBtn').disabled = true; $('out').innerHTML = '<p class="muted">공식 문서에서 찾는 중…</p>';
