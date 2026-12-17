@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>311 도로 민원 질문 창구</title>
+<style>
+  :root { --bg:#f3f5f8; --card:#fff; --ink:#1c2430; --muted:#6b7684; --line:#e3e7ee; --brand:#1f4e9c; --brand-2:#e8effa;
+          --high:#c62828; --low:#2e7d32; --llm:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size:14px; }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:12px 20px; }
+  header h1 { font-size:17px; margin:0; } header .tag { font-size:12px; color:var(--muted); }
+  main { max-width:720px; margin:0 auto; padding:16px; display:grid; gap:14px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .panel h2 { font-size:13px; margin:0 0 10px; color:var(--muted); font-weight:600; }
+  textarea, input, select { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  textarea { min-height:70px; }
+  .btn { border:0; border-radius:8px; padding:9px 14px; font-size:14px; cursor:pointer; font-weight:600; background:var(--brand); color:#fff; margin-top:8px; }
+  .btn.ghost { background:var(--brand-2); color:var(--brand); }
+  .answer { background:#fffaf0; border-left:4px solid var(--llm); padding:10px 12px; border-radius:6px; line-height:1.6; margin-top:10px; }
+  .answer.refused { background:#fdecea; border-left-color:var(--high); }
+  .answer.staff { background:#eefaf0; border-left-color:var(--low); }
+  .passage { border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin-top:8px; font-size:13px; line-height:1.5; }
+  .passage .src { font-size:11px; color:var(--muted); margin-bottom:4px; }
+  .muted { color:var(--muted); font-size:12px; }
+  .field label { display:block; font-size:12px; color:var(--muted); margin:0 0 4px; }
+  .field { margin-bottom:10px; }
+  .days { font-size:13px; margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--brand-2); color:var(--brand); }
+  .row { display:flex; gap:8px; } .row input { flex:1; } .row .btn { margin-top:0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>311 도로 민원 질문 창구</h1>
+  <span class="tag">도로 파손 처리 기준을 공식 안내 문서에서 찾아 답합니다. 문서에 근거가 없으면 AI가 답하지 않고 담당자에게 전달합니다. 공식 문서가 영어라 영어 질문이 정확합니다(한국어 질문은 담당자에게 전달될 수 있음).</span>
+</header>
+<main>
+  <section class="panel">
+    <h2>질문하기</h2>
+    <div class="field"><label>민원 유형 Category (선택 / optional)</label>
+      <select id="cat"><option value="">모름, 기타 / Not sure, Other</option></select></div>
+    <div class="field"><label>질문 Question</label></div>
+    <textarea id="q" placeholder="예: How many days does DOT take to fill most potholes?"></textarea>
+    <button class="btn" id="askBtn" onclick="ask()">질문</button>
+    <div id="out"></div>
+  </section>
+  <section class="panel">
+    <h2>접수번호로 답변 확인</h2>
+    <div class="row"><input id="eid" placeholder="접수번호 (숫자)" inputmode="numeric"><button class="btn ghost" onclick="check()">확인</button></div>
+    <div id="chk"></div>
+  </section>
+</main>
+<script>
+const API = location.origin;
+const $ = id => document.getElementById(id);
+let CATS = {};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function daysNote(d) {
+  if (d.typical_days == null) return '';
+  const c = CATS[d.category]; const v = d.typical_days < 1 ? '하루 이내 / within a day' : `약 ${d.typical_days}일 / about ${d.typical_days} days`;
+  return `<div class="days">${esc(c ? c.ko + ' ' + c.code : d.category)} 민원은 과거에 보통 <b>${v}</b> 안에 처리됐습니다 (2024-2026 뉴욕시 311 처리 기록 중앙값).</div>`;
+}
+function routeNote(d) {
+  const c = d.dept_candidates || [];
+  if (!c.length) return `<div class="answer">관련 부서를 찾기 어려운 질문입니다. ${esc(d.ask_again || '')} 담당자도 함께 확인합니다.</div>`;
+  return `<div class="days">관련 있을 수 있는 부서: ${c.map(x => `<b>${esc(x.ko)}</b>`).join(', ')}. 담당자가 확인한 뒤 맞는 부서로 안내합니다.</div>`;
+}
+async function loadCats() {
+  try {
+    const rows = await (await fetch(API + '/categories')).json();
+    rows.forEach(c => { CATS[c.code] = c; });
+    $('cat').innerHTML += rows.map(c => `<option value="${esc(c.code)}">${esc(c.ko)} / ${esc(c.code)}</option>`).join('');
+  } catch (e) { /* 유형 목록 없이도 질문은 가능 */ }
+}
+loadCats();
+async function ask() {
+  const q = $('q').value.trim(); if (!q) return;
+  $('askBtn').disabled = true; $('out').innerHTML = '<p class="muted">공식 문서에서 찾는 중…</p>';
+  try {
+    const r = await fetch(API + '/ask', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question:q, lang:'ko', asker:'citizen', category: $('cat').value || null}) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || r.status);
+    const receipt = d.escalation_id ? `<div class="days"><b>접수번호 #${d.escalation_id}</b>로 접수되었습니다. 담당자가 맞는 부서로 배정하며, 아래에서 이 번호로 처리 상황을 확인할 수 있습니다.</div>` : '';
+    if (d.escalation_id) $('eid').value = d.escalation_id;
+    if (!d.grounded) {
+      $('out').innerHTML = `<div class="answer refused">공식 안내 문서에서 근거를 찾지 못해 AI가 답하지 않았습니다. 담당자에게 전달했습니다.</div>` + receipt + routeNote(d) + daysNote(d);
+    } else {  // AI 가 문서로 안내해도 민원 자체는 접수되어 담당자가 처리한다
+      $('out').innerHTML = `<div class="answer">${esc(d.answer)}</div>` +
+        d.passages.map(x => `<div class="passage"><div class="src">근거 ${esc(x.id)}</div>${esc(x.text)}</div>`).join('') + receipt + daysNote(d);
+    }
+  } catch (e) { $('out').innerHTML = `<div class="answer refused">서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요. (${esc(e.message)})</div>`; }
+  $('askBtn').disabled = false;
+}
+async function check() {
+  const id = $('eid').value.trim(); if (!/^\d+$/.test(id)) { $('chk').innerHTML = '<p class="muted">숫자 접수번호를 입력하세요.</p>'; return; }
+  try {
+    const r = await fetch(API + '/escalations/' + id); const d = await r.json();
+    if (!r.ok) { $('chk').innerHTML = `<p class="muted">${esc(d.detail)}</p>`; return; }
+    const cat = d.category ? ` <span class="muted">(${esc(d.category_ko || '')} / ${esc(d.category)})</span>` : '';
+    $('chk').innerHTML = `<p class="muted" style="margin:10px 0 0">질문: ${esc(d.question)}${cat}</p>` + (d.status === 'answered'
+      ? `<div class="answer staff"><b>담당자 답변</b> (${esc(d.answered_at.replace('T', ' '))})<br>${esc(d.staff_answer)}</div>`
+      : d.status === 'assigned'
+      ? `<div class="answer"><b>${esc(d.dept_ko)}</b>에 배정되어 처리 중입니다${d.dept_status === 'accepted' ? ' (부서 접수 완료)' : ''}.${d.staff_answer ? '<br>' + esc(d.staff_answer) : ''}</div>`
+      : '<div class="answer">담당자가 맞는 부서를 확인 중입니다.</div>');
+  } catch (e) { $('chk').innerHTML = '<p class="muted">서버에 연결하지 못했습니다.</p>'; }
+}
+</script>
+</body>
+</html>

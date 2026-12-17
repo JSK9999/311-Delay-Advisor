@@ -21,13 +21,15 @@ REFUSAL = NOT_FOUND_MESSAGE
 
 RETRIEVER = os.getenv("RETRIEVER", "faiss")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5")   # 규정 문서가 영어라 소형 영어 임베딩. 수업 예제는 BAAI/bge-m3
-FAISS_MAX_DISTANCE = float(os.getenv("FAISS_MAX_DISTANCE", "0.9"))  # 정규화 임베딩 L2 거리. 이보다 멀면 근거 없음
+FAISS_MAX_DISTANCE = float(os.getenv("FAISS_MAX_DISTANCE", "0.58"))  # 정규화 임베딩 L2 거리(관련도 0.71). 이보다 멀면 근거 없음.
+# 골든 Q&A 답 있는 19문항 최저 관련도 0.746, 주제 밖 질문(주차, 면허, 서울) 최고 0.686 사이. 0.9 는 거의 모든 질문이 통과해 거절을 LLM 에만 맡겼다
 BM25_MIN_SCORE = float(os.getenv("BM25_MIN_SCORE", "1.0"))
 
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "")          # openai | local | ""(미사용)
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 LOCAL_LLM_BASE_URL = os.getenv("LOCAL_LLM_BASE_URL", "http://localhost:11434/v1")  # Ollama 기본값
-LOCAL_LLM_MODEL = os.getenv("LOCAL_LLM_MODEL", "qwen3:1.7b")
+LOCAL_LLM_MODEL = os.getenv("LOCAL_LLM_MODEL", "llama3.2:1b")
+LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))  # 초. 넘으면 LLM 설명 없이 근거 문단만 (요청이 무한정 걸리지 않게)
 
 SYSTEM_BASE = ("You assist NYC 311 service-request staff. Answer ONLY from the provided passages and cite passage ids in brackets. "
                f"If the passages do not contain the answer, reply exactly: {NOT_FOUND_MESSAGE}. ")
@@ -81,9 +83,10 @@ def make_llm():
     """유료(OpenAI) / 무료(로컬 OpenAI 호환) 전환. 설정 없으면 None."""
     from langchain_openai import ChatOpenAI
     if LLM_PROVIDER == "openai" and os.getenv("OPENAI_API_KEY"):
-        return ChatOpenAI(model=OPENAI_MODEL, temperature=0, max_tokens=256)
+        return ChatOpenAI(model=OPENAI_MODEL, temperature=0, max_tokens=256, timeout=LLM_TIMEOUT, max_retries=1)
     if LLM_PROVIDER == "local":
-        return ChatOpenAI(model=LOCAL_LLM_MODEL, base_url=LOCAL_LLM_BASE_URL, api_key=os.getenv("LOCAL_LLM_API_KEY", "EMPTY"), temperature=0, max_tokens=256)
+        return ChatOpenAI(model=LOCAL_LLM_MODEL, base_url=LOCAL_LLM_BASE_URL, api_key=os.getenv("LOCAL_LLM_API_KEY", "EMPTY"), temperature=0, max_tokens=256,
+                          timeout=LLM_TIMEOUT, max_retries=1)
     return None
 
 
