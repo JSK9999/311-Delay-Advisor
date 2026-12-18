@@ -152,8 +152,8 @@ function fmt(dt) { const d = new Date(dt); return `${d.getMonth()+1}/${d.getDate
 function setStep(n) { [1,2,3].forEach(i => { const e = $('s'+i); e.classList.toggle('on', i===n); e.classList.toggle('done', i<n); }); }
 function stateChip(e) {
   if (e.status === 'answered') return '<span class="st done">답변 완료</span>';
-  if (e.status === 'assigned') return `<span class="st sent">${esc(e.dept_ko)} · ${DEPT_STATUS[e.dept_status] || ''}</span>`;
-  return e.dept_status === 'returned' ? '<span class="st back">반려됨 · 재분류</span>' : '<span class="st new">분류 필요</span>';
+  if (e.status === 'assigned') return `<span class="st sent">${esc(e.dept_ko)} / ${DEPT_STATUS[e.dept_status] || ''}</span>`;
+  return e.dept_status === 'returned' ? '<span class="st back">반려됨 / 재분류</span>' : '<span class="st new">분류 필요</span>';
 }
 
 // ---------- D1 통합 접수함 ----------
@@ -194,10 +194,10 @@ async function openItem(id) {
 }
 function render(e) {
   const deptView = $('view').value;
-  const head = `<div class="head"><span class="title">${e.category ? esc(e.category_ko || e.category) + ' / ' + esc(e.category) : '유형 미분류'}${e.borough ? ' · ' + esc(e.borough) : ''}</span>
-    <span class="sub">${SOURCE[e.source] || ''} · 접수 ${fmt(e.created_at)} · #${e.id}${e.sr_id ? ' (311 #' + esc(e.sr_id) + ')' : ''}</span></div>`;
+  const head = `<div class="head"><span class="title">${e.category ? esc(e.category_ko || e.category) + ' / ' + esc(e.category) : '유형 미분류'}${e.borough ? ' / ' + esc(e.borough) : ''}</span>
+    <span class="sub">${SOURCE[e.source] || ''} / 접수 ${fmt(e.created_at)} / #${e.id}${e.sr_id ? ' (311 #' + esc(e.sr_id) + ')' : ''}</span></div>`;
   const text = ['citizen', 'submit'].includes(e.source) ? `<div class="quote">${e.summary_ko ? `<b>AI 요약:</b> ${esc(e.summary_ko)}<br>` : ''}${esc(e.question)}${e.reason ? `<div class="muted" style="margin-top:4px">${REASON[e.reason] || ''} → 담당자 처리</div>` : ''}</div>` : '';
-  const returned = e.dept_status === 'returned' ? `<div class="returned">반려됨: <b>${esc(e.dept_ko)}</b> · 사유: ${esc(e.dept_note)} → 다른 부서로 다시 배정하세요</div>` : '';
+  const returned = e.dept_status === 'returned' ? `<div class="returned">반려됨: <b>${esc(e.dept_ko)}</b> / 사유: ${esc(e.dept_note)} → 다른 부서로 다시 배정하세요</div>` : '';
   const log = e.log.length ? `<details class="log"><summary>처리 이력 ${e.log.length}건</summary>${e.log.map(x => `<div>${esc(x)}</div>`).join('')}</details>` : '';
   $('out').innerHTML = `<div class="result">${head}${text}${returned}
     <div class="esc triage"><span class="stage code">C6</span><b>분류, 배정</b> <span class="muted">AI 는 후보와 초안만, 배정은 담당자</span>${triage(e, deptView)}${log}</div>
@@ -210,7 +210,7 @@ function triage(e, deptView) {
   if (e.status === 'answered')
     return `<div class="answer" style="margin-top:6px">${e.dept ? `<span class="chip">연결 부서: ${esc(e.dept_ko)}</span><br>` : ''}${esc(e.staff_answer)}</div>`;
   if (e.status === 'assigned')
-    return `<div class="assigned">배정: <b>${esc(e.dept_ko)}</b> (${esc((e.assigned_at || '').replace('T', ' '))}) · ${DEPT_STATUS[e.dept_status] || ''}
+    return `<div class="assigned">배정: <b>${esc(e.dept_ko)}</b> (${esc((e.assigned_at || '').replace('T', ' '))}) / ${DEPT_STATUS[e.dept_status] || ''}
       ${e.dept_note ? `<br>부서 메모: ${esc(e.dept_note)}` : ''}<pre>${esc(e.assign_note)}</pre>${e.staff_answer ? `<div class="muted">민원인 안내: ${esc(e.staff_answer)}</div>` : ''}</div>` +
       (deptView ? `<div class="row2"><button class="btn small ghost" onclick="deptAct(${e.id}, 'accept')" ${e.dept_status === 'accepted' ? 'disabled' : ''}>수용 (우리 업무 맞음)</button>
         <input id="dn${e.id}" class="other" placeholder="반려 사유 (필수)"><button class="btn small ghost" onclick="deptAct(${e.id}, 'return')">반려 (우리 업무 아님)</button></div>
@@ -238,7 +238,7 @@ function deptPicker(e) {
       <b>${esc(x.ko)}</b> <span class="muted">${esc(x.en)}</span>${x.in311 ? '' : ' <b>(311 소관 아님, 안내만)</b>'}${x.key === e.recommend.ai_pick ? ' <span class="ai">AI 배정 추천</span>' : ''}
       <span class="fit">일치도 ${x.fit}%</span> <span class="muted">근거: ${x.matched.map(esc).join(', ')}</span>${x.key === e.dept && e.dept_status === 'returned' ? ' <b>(이 부서가 반려함)</b>' : ''}</label>`).join('');
   return `<div class="cands"><div class="muted">유사 부서 추천</div>
-    ${opts || '<div class="cand none">맞는 부서 후보 없음 · 민원인에게 문제 종류와 위치를 다시 받아야 합니다</div>'}
+    ${opts || '<div class="cand none">맞는 부서 후보 없음 / 민원인에게 문제 종류와 위치를 다시 받아야 합니다</div>'}
     <label class="cand"><input type="radio" name="ed" value="_other" onchange="pickDept()"> 다른 부서 직접 입력
       <input id="eo" class="other" placeholder="예: 소방국 FDNY"></label></div>`;
 }

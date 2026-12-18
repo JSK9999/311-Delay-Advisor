@@ -112,7 +112,7 @@
     <!-- 왼쪽: 단일 자연어 입력창 -->
     <section class="panel">
       <h2><span class="stage llm">LLM</span> 민원 내용 입력</h2>
-      <p class="panel-sub">위치(자치구·우편번호), 도로 문제 상황, 궁금한 점을 편하게 적어주세요. 오른쪽 예시를 클릭하면 자동 입력됩니다.</p>
+      <p class="panel-sub">위치(자치구, 우편번호), 도로 문제 상황, 궁금한 점을 편하게 적어주세요. 오른쪽 예시를 클릭하면 자동 입력됩니다.</p>
 
       <textarea id="complaintText" class="input-box"
         placeholder="예: 브롱크스 10466 근처 도로가 크게 함몰됐습니다. 주말인데 수리가 오래 걸릴까요? 어느 기관이 처리하나요?"
@@ -151,38 +151,38 @@ const KO = {
   "Defective Hardware": "도로 시설물 결함",
   "Blocked - Construction": "공사 통행 차단",
   "Failed Street Repair": "도로 보수 불량",
-  "Rough, Pitted or Cracked Roads": "노면 거칠음·균열",
+  "Rough, Pitted or Cracked Roads": "노면 거칠음, 균열",
   "Plate Condition - Noisy": "철판 소음"
 };
 
 const EXAMPLES = [
   {
-    title: "도로 함몰 · 관할 기관 문의",
+    title: "도로 함몰 / 관할 기관 문의",
     pill: ["warn", "고위험 예시"],
     text: "브롱크스 우편번호 10466 도로가 갑자기 크게 함몰됐습니다. 지금 주말 오전인데 수리가 오래 걸릴까요? 어느 기관이 수리하고 며칠 안에 담당 기관이 확인되나요?"
   },
   {
-    title: "포트홀 신고 · 처리 기한",
+    title: "포트홀 신고 / 처리 기한",
     pill: ["ok", "포트홀 예시"],
     text: "브루클린 11223 주택가 도로에 깊은 포트홀이 생겨서 차량 타이어가 위험합니다. 모바일 앱으로 신고하는데 DOT에서 보통 며칠 안에 포트홀을 메워주나요?"
   },
   {
-    title: "도로 시설물 결함 · 서면 통지 규정",
+    title: "도로 시설물 결함 / 서면 통지 규정",
     pill: ["mid", "시설물 결함"],
     text: "맨해튼 10016 한밤중에 도로 시설물이 파손돼 있습니다. 도로 결함으로 시에 소송이나 배상을 청구하려면 사전에 어떤 서면 통지가 필요한가요?"
   },
   {
-    title: "공사 통행 차단 · 안전 조치",
+    title: "공사 통행 차단 / 안전 조치",
     pill: ["mid", "공사 차단"],
     text: "스태튼아일랜드 10302에서 도로 공사 때문에 차선이 막혀 있고 방호벽도 없이 도로가 파여 있습니다. 위험한 미보호 굴착 구간은 어떻게 조치해야 하나요?"
   },
   {
-    title: "도로 보수 불량 · 손해배상 기한",
+    title: "도로 보수 불량 / 손해배상 기한",
     pill: ["warn", "보수 불량"],
     text: "브롱크스 10454에서 얼마 전 보수한 도로가 다시 다 깨져서 전화로 신고합니다. 차량 피해 배상 청구는 감사원에 며칠 안에 접수해야 하나요?"
   },
   {
-    title: "도로 외 민원 (낙서) · 거절 테스트",
+    title: "도로 외 민원 (낙서) / 거절 테스트",
     pill: ["err", "미학습 유형"],
     text: "맨해튼 10004 건물 외벽에 스프레이 낙서(그래피티)가 심하게 되어 있습니다. 빨리 지워주세요."
   }
@@ -269,7 +269,7 @@ async function submitComplaint() {
           <div class="review-icon">✓</div>
           <div>
             <p class="review-title">민원이 접수되어 심사 중입니다. 잠시만 기다려주세요.</p>
-            <p class="review-sub">접수 번호 <b>#${d.id}</b> · 접수 시각 ${esc(d.created_at)} · 담당자가 맞는 부서로 배정합니다.</p>
+            <p class="review-sub">접수 번호 <b>#${d.id}</b> / 접수 시각 ${esc(d.created_at)} / 담당자가 맞는 부서로 배정합니다.</p>
           </div>
           <span class="pill pending" style="margin-left:auto">심사 중</span>
         </div>

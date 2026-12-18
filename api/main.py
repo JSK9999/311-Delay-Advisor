@@ -115,7 +115,7 @@ CATEGORY_KO = {"Pothole": "포트홀", "Cave-in": "도로 함몰", "Rough, Pitte
 
 def complaint_text(descriptor, borough="", zip_="", channel=""):
     """정형 민원(311 접수, 담당자 직접 접수)의 본문. 부서 추천 키워드가 맞도록 한국어 유형명을 넣는다."""
-    return f"{CATEGORY_KO.get(descriptor, descriptor)} ({descriptor}) 신고 · {borough or '자치구 모름'} · ZIP {zip_ or '-'} · {channel or '-'}"
+    return f"{CATEGORY_KO.get(descriptor, descriptor)} ({descriptor}) 신고 / {borough or '자치구 모름'} / ZIP {zip_ or '-'} / {channel or '-'}"
 
 
 def seed_samples():
@@ -398,7 +398,7 @@ def new_complaint(c: NewComplaint):
     with Session(engine) as s:
         row = Escalation(source="staff", asker="staff", lang="ko", category=c.descriptor, borough=c.borough, incident_zip=c.incident_zip,
                          channel=c.channel, created_at=c.created_date or datetime.now(), status="open", log="",
-                         question=complaint_text(c.descriptor, c.borough, c.incident_zip, c.channel) + (f" · {c.note.strip()}" if c.note.strip() else ""))
+                         question=complaint_text(c.descriptor, c.borough, c.incident_zip, c.channel) + (f" / {c.note.strip()}" if c.note.strip() else ""))
         add_log(row, "담당자 직접 접수")
         s.add(row); s.commit(); s.refresh(row)
         return esc_dict(row)

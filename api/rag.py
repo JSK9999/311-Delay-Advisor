@@ -112,7 +112,7 @@ def chat(system, user, max_tokens=None):
 
 
 def parse_complaint(text, descriptors, now_iso):
-    """자연어 민원 문장을 LLM으로 구조화(유형·자치구·ZIP·시간·규정 질문)해 JSON dict 반환."""
+    """자연어 민원 문장을 LLM으로 구조화(유형, 자치구, ZIP, 시간, 규정 질문)해 JSON dict 반환."""
     if not llm():
         raise RuntimeError("LLM이 연결되지 않았습니다. .env의 LLM_PROVIDER 설정을 확인하세요.")
     desc_list = ", ".join(descriptors)
