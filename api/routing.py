@@ -13,7 +13,7 @@ SR_PORTAL = "311(전화 311, 온라인 portal.311.nyc.gov)"
 # key, 한국어 부서명, 영어 부서명, 311 처리 여부, 311 신고 유형, 한국어 키워드, 영어 키워드(단어 경계)
 DEPTS = [
     {"key": "usps", "ko": "미국 우정청(우편함)", "en": "USPS (federal, not 311)", "in311": False, "sr": None,
-     "kw_ko": ["우편함", "우체통", "우편상자", "우편", "택배"], "kw_en": ["mailbox", "mail box", "postal", "usps", "mail"],
+     "kw_ko": ["우편함", "우체통", "우편상자", "우편물", "택배"], "kw_en": ["mailbox", "mail box", "postal", "usps", "mail"],
      "action": "우편함, 우편물 관련 사항은 연방기관인 미국 우정청(USPS) 소관이라 311에서는 처리할 수 없습니다. USPS 고객센터(1-800-275-8777)나 가까운 우체국에 문의해 주세요."},
     {"key": "comptroller", "ko": "감사원(손해배상 청구)", "en": "Comptroller (claims, not 311)", "in311": False, "sr": None,
      "kw_ko": ["손해배상", "보상", "배상", "피해 청구", "타이어 터", "차가 망가"],
