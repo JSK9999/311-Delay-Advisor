@@ -100,3 +100,26 @@ th, td { padding:7px 10px; }
 .review-box { background:#f6f9ff; border:1.5px solid var(--brand-3); border-radius:var(--r); }
 .pchip { border-radius:6px; border:1px solid var(--brand-3); }
 .days { background:var(--brand-2); color:var(--brand); border-radius:var(--r-s); }
+
+/* 왼쪽 고정 메뉴 (nav.js 가 그린다) */
+:root { --sidenav:224px; }
+body.has-sidenav { padding-left:var(--sidenav); }
+.sidenav { position:fixed; left:0; top:0; bottom:0; width:var(--sidenav); background:#0f1b2d; color:#dbe4f3; display:flex; flex-direction:column; z-index:10; box-sizing:border-box; padding:16px 12px; }
+.sidenav .brand { display:flex; gap:10px; align-items:center; color:#fff; text-decoration:none; padding:6px 8px 16px; border-bottom:1px solid rgba(255,255,255,.08); }
+.sidenav .brand .mark { width:14px; height:14px; border-radius:4px; background:linear-gradient(135deg, #6fa0e6, #2f6fd0); flex:none; }
+.sidenav .brand b { display:block; font-size:14px; letter-spacing:-0.01em; } .sidenav .brand small { display:block; font-size:11px; color:#8fa2bf; margin-top:2px; }
+.sidenav .menu { display:flex; flex-direction:column; gap:4px; margin-top:14px; }
+.sidenav .menu a { display:flex; flex-direction:column; gap:2px; padding:9px 10px; border-radius:8px; color:#c7d3e6; text-decoration:none; border-left:3px solid transparent; }
+.sidenav .menu a:hover { background:rgba(255,255,255,.06); color:#fff; }
+.sidenav .menu a.on { background:rgba(111,160,230,.16); color:#fff; border-left-color:#6fa0e6; }
+.sidenav .menu .lbl { font-size:13.5px; font-weight:700; } .sidenav .menu .dsc { font-size:11px; color:#8fa2bf; }
+.sidenav .menu a.on .dsc { color:#b8c9e4; }
+.sidenav .foot { margin-top:auto; font-size:11px; color:#8fa2bf; line-height:1.6; padding:10px 8px 0; border-top:1px solid rgba(255,255,255,.08); }
+.sidenav .foot .dot { background:#56657c; } .sidenav .foot .dot.on { background:#5fcf86; box-shadow:0 0 0 3px rgba(95,207,134,.18); }
+body.has-sidenav header a.nav, body.has-sidenav header h1::before { display:none; }   /* 메뉴가 왼쪽에 있으니 머리말의 이동 버튼과 로고는 숨김 */
+@media (max-width:900px) {
+  body.has-sidenav { padding-left:0; padding-top:56px; }
+  .sidenav { right:0; bottom:auto; width:auto; height:56px; flex-direction:row; align-items:center; padding:0 12px; gap:6px; overflow-x:auto; }
+  .sidenav .brand { padding:0 8px 0 0; border:0; } .sidenav .brand small, .sidenav .foot, .sidenav .menu .dsc { display:none; }
+  .sidenav .menu { flex-direction:row; margin:0; } .sidenav .menu a { padding:6px 10px; border-left:0; }
+}
